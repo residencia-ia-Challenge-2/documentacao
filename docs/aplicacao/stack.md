@@ -6,7 +6,7 @@ A aplicação Mira é composta por serviços especializados com tecnologias esco
 
 | Camada | Tecnologia / Pacote | Versão | Uso no projeto |
 | --- | --- | --- | --- |
-| **SDK e linguagem** | Flutter / Dart | Dart `^3.13.7` | Interface nativa Android (`br.com.foodscan.mira` e `br.com.foodscan.mira.debug`); estrutura iOS presente para validação futura. |
+| **SDK e linguagem** | Flutter / Dart | Dart `^3.13.7` | Interface nativa Android (`br.com.foodscan.mira` e `br.com.foodscan.mira.debug`). |
 | **Design e tipografia** | Material Design + fontes locais (`Inter`, `JetBrains Mono`) + `flutter_svg` | `flutter_svg ^2.3.2` | Tema visual do Mira com fontes embarcadas sem dependência de rede. |
 | **Comunicação HTTP** | `http` | `^1.6.0` | Cliente REST (`ApiClient`) com timeout de 180 s, sem retries automáticos em requisições `POST` e validação estrita de HTTPS em release. |
 | **Armazenamento seguro** | `flutter_secure_storage` | `^11.2.0` | Persistência criptografada do token Bearer de sessão e das anotações do perfil offline no aparelho. |

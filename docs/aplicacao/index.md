@@ -8,7 +8,7 @@ O produto em operação combina duas interfaces de cliente e quatro componentes 
 
 | Componente | Repositório | Papel |
 | --- | --- | --- |
-| **Aplicativo Android (Flutter)** | `app-celular` | Cliente principal (v1.1.5+, sabores `Mira Debug` e `Mira` release), com estrutura iOS preparada para validação futura. |
+| **Aplicativo Android (Flutter)** | `app-celular` | Cliente principal Android (v1.1.5+, sabores `Mira Debug` e `Mira` release). |
 | **Interface Web (Streamlit)** | `backend/app/streamlit_app.py` | Demonstração interativa para comparar etapas/pipelines (`v1_baseline` a `v5_rag_completo`) lado a lado. |
 | **API Pública e Regras (`backend`)** | `backend` | Gateway FastAPI, contas/sessões/LGPD, questionário, guardrails de entrada, Open Food Facts, conversão IBGE e cálculo determinístico TACO. |
 | **Serviço Interno de IA (`ia`)** | `ia` | Serviço FastAPI interno (porta 8001): extração e escolha semântica (Qwen 2.5 7B via Ollama), busca híbrida (`pgvector`), orientação com fontes e guardrails de saída. |
