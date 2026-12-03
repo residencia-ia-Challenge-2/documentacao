@@ -16,8 +16,10 @@ class RepositorioAlimentos(Protocol):
 
 | Contrato | Implementações |
 | --- | --- |
-| `Pipeline` | `p0_gabarito`, `v1_baseline`, `v2_rag_manual`, `v3_rag_framework`, `v4_rag_banco`, `v5_rag_completo` |
-| `RepositorioAlimentos` | local, framework (LangChain), postgres |
+| `Pipeline` | Produto: `rag_llm_confirma` (T5), `rag_sem_llm` (T2), `v8_multiagentes`, `v9_produtos`. Etapas: `p0_gabarito`, `v1_baseline`, `v2_rag_manual`, `v3_rag_framework`, `v4_rag_banco`, `v5_rag_completo`, `v5_rag_ampliado`, `v5_rag_filtrado`, `v5_rag_regras`, `v5_rag_regras_fixas`, `rag_llm_extracao` |
+| `RepositorioAlimentos` | `busca/repositorios/`: postgres (produção), local (Etapa 2), framework com LangChain (Etapa 3) |
+
+O contrato HTTP entre o `ia` e o `backend` (`/interno/*`) está em [Serviço interno e contrato](../ia/servico.md).
 
 ## Modelos de domínio (`src/mira/dominio/`)
 

@@ -1,48 +1,37 @@
 # API HTTP
 
-API em FastAPI (`src/mira/api/app.py`), servida localmente com:
+O Mira tem duas APIs, em repositórios diferentes:
 
-```bash
-uvicorn mira.api.app:app --port 8000
-```
+| API | Onde | Quem chama |
+| --- | --- | --- |
+| Pública, `/v1/*` | repositório `backend` (`mira_backend.app`) | App Android e demonstração |
+| Interna, `/interno/*` | repositório `ia` (`mira.service.app`, porta 8001) | Só o `backend` |
 
-## Endpoints
+## API pública (`backend`)
 
-| Método | Rota | Descrição | Situação |
-| --- | --- | --- | --- |
-| TODO | `/analisar-refeicao` | Analisa uma refeição em texto livre e devolve itens, gramas, kcal, macros e grupos. | MVP |
-| TODO | `/orientar` | Gera a orientação qualitativa baseada no Guia Alimentar. | MVP |
-| TODO | `/recalcular` | TODO: finalidade não documentada nos PDFs. | MVP |
-| TODO | `/v1/analisar-foto` | Recebe uma foto e a converte em `list[ItemExtraido]`. | Fase 2 |
+Rotas listadas no README do `backend`:
+
+| Rota | Descrição |
+| --- | --- |
+| `/v1/saude`, `/v1/prontidao` | Saúde da API e prontidão dos serviços (IA, banco, visão) |
+| `/v1/pipelines` | Pipelines disponíveis na IA |
+| `/v1/analisar-refeicao` | Texto livre → itens, gramas, kcal, macros e grupos do Guia |
+| `/v1/orientar` | Orientação qualitativa baseada no Guia Alimentar |
+| `/v1/recalcular` | Recalcula nutrientes depois de a pessoa ajustar as gramas, sem chamar a LLM |
+| `/v1/alimentos` | Busca de alimentos para o registro manual |
+| `/v1/produtos/{codigo}`, `/v1/produtos/calcular` | Código de barras |
+| `/v1/identificar-foto` | Foto → alimentos, pelo serviço de visão |
 
 !!! warning "TODO"
-    Para cada endpoint, documentar: método HTTP, corpo da requisição, resposta de sucesso, códigos de erro e um exemplo com `curl`. Confirmar a finalidade de `/recalcular`. Avaliar se a documentação automática do FastAPI (`/docs`, `/openapi.json`) pode ser exportada para esta página.
+    Para cada rota pública, documentar o corpo da requisição, a resposta, os códigos de erro e um exemplo com `curl`, a partir do OpenAPI do `backend` (`/openapi.json`).
 
-??? example "Modelo para documentar um endpoint"
+## API interna (`ia`)
 
-    ```markdown
-    ### POST /analisar-refeicao
-
-    **Requisição**
-
-        { "texto": "2 conchas de feijão e 1 filé de frango" }
-
-    **Resposta 200**
-
-        { ... ResultadoRefeicao ... }
-
-    **Erros**
-
-    | Código | Quando |
-    | --- | --- |
-    | 422 | Corpo inválido |
-    ```
-
-    Os campos acima são ilustrativos e precisam ser confirmados no código.
+Rotas, contrato (versão 1.0, com retrato do OpenAPI versionado), concorrência e códigos de erro estão em [Serviço interno e contrato](../ia/servico.md).
 
 ## Limitações conhecidas
 
-- Concorrência: hoje um *lock* serializa os pedidos.
-- Latência de cerca de 18 s por pedido.
+- **Latência:** com o `qwen2.5:7b` local, de 13 a 20 s até os números no T5, e mais com a orientação e no v8. Ver [RAG e multiagentes](../ia/rag-multiagentes.md#resultados).
+- **Pedidos simultâneos:** o serviço interno atende até `MIRA_INSTANCIAS` pedidos por pipeline (ADR-039). Na LLM, o paralelismo depende de `OLLAMA_NUM_PARALLEL`. O backend ainda transforma o 503 da IA em 502.
 
-**Fonte:** [Estrutura do Mira](../assets/pdfs/estrutura-mira.pdf), seções 2, 6 e 7.
+**Fontes:** README do repositório `backend`; `src/mira/service/` e `docs/DESENVOLVIMENTO.md` do repositório `ia`.

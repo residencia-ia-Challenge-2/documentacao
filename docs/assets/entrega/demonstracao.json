@@ -1,0 +1,1510 @@
+{
+  "meta": {
+    "momento": "2026-11-05T16:53:37",
+    "commit": "315794e",
+    "pipeline": "v5_rag_ampliado",
+    "llm": "ollama:qwen2.5:7b"
+  },
+  "consultas": [
+    {
+      "consulta": "2 conchas de feijão, 4 colheres de sopa de arroz e 1 filé de frango grelhado",
+      "pipeline": "v5_rag_ampliado",
+      "segundos": 24.6,
+      "itens": [
+        {
+          "nome": "feijão",
+          "quantidade": 2.0,
+          "unidade": "concha",
+          "consulta": "feijão",
+          "consulta_expandida": "feijão",
+          "recuperacao": {
+            "texto": [
+              {
+                "alimento_id": "taco_561",
+                "nome": "Feijão, carioca, cozido",
+                "nota": 0.076
+              },
+              {
+                "alimento_id": "taco_125",
+                "nome": "Feijão, broto, cru",
+                "nota": 0.0608
+              },
+              {
+                "alimento_id": "taco_562",
+                "nome": "Feijão, carioca, cru",
+                "nota": 0.0608
+              },
+              {
+                "alimento_id": "taco_563",
+                "nome": "Feijão, fradinho, cozido",
+                "nota": 0.0608
+              },
+              {
+                "alimento_id": "taco_564",
+                "nome": "Feijão, fradinho, cru",
+                "nota": 0.0608
+              }
+            ],
+            "vetorial": [
+              {
+                "alimento_id": "taco_561",
+                "nome": "Feijão, carioca, cozido",
+                "nota": 0.7801
+              },
+              {
+                "alimento_id": "taco_562",
+                "nome": "Feijão, carioca, cru",
+                "nota": 0.7196
+              },
+              {
+                "alimento_id": "taco_566",
+                "nome": "Feijão, jalo, cru",
+                "nota": 0.7109
+              },
+              {
+                "alimento_id": "taco_565",
+                "nome": "Feijão, jalo, cozido",
+                "nota": 0.7108
+              },
+              {
+                "alimento_id": "taco_563",
+                "nome": "Feijão, fradinho, cozido",
+                "nota": 0.7059
+              }
+            ],
+            "hibrido": [
+              {
+                "alimento_id": "taco_561",
+                "nome": "Feijão, carioca, cozido",
+                "nota": 0.0328
+              },
+              {
+                "alimento_id": "taco_562",
+                "nome": "Feijão, carioca, cru",
+                "nota": 0.032
+              },
+              {
+                "alimento_id": "taco_125",
+                "nome": "Feijão, broto, cru",
+                "nota": 0.0311
+              },
+              {
+                "alimento_id": "taco_563",
+                "nome": "Feijão, fradinho, cozido",
+                "nota": 0.031
+              },
+              {
+                "alimento_id": "taco_566",
+                "nome": "Feijão, jalo, cru",
+                "nota": 0.0308
+              }
+            ]
+          },
+          "escolhido": "taco_561",
+          "escolhido_nome": "Feijão, carioca, cozido",
+          "status": "ok",
+          "calculo": {
+            "medida": "2 × concha = 2 × 140 g (IBGE POF 2008-2009, cód. 6303102, \"NAO SE APLICA\")",
+            "gramas": 280.0,
+            "kcal_por_100g": 76.42408566666668,
+            "taco_id": 561,
+            "nutrientes": {
+              "kcal": 213.9874398666667,
+              "proteina_g": 13.370000000000001,
+              "lipidios_g": 1.5185333333333335,
+              "carboidrato_g": 38.05489333333333,
+              "fibra_g": 23.82893333333333
+            }
+          }
+        },
+        {
+          "nome": "arroz",
+          "quantidade": 4.0,
+          "unidade": "colher de sopa",
+          "consulta": "arroz",
+          "consulta_expandida": "arroz",
+          "recuperacao": {
+            "texto": [
+              {
+                "alimento_id": "taco_1",
+                "nome": "Arroz, integral, cozido",
+                "nota": 0.076
+              },
+              {
+                "alimento_id": "taco_3",
+                "nome": "Arroz, tipo 1, cozido",
+                "nota": 0.076
+              },
+              {
+                "alimento_id": "taco_2",
+                "nome": "Arroz, integral, cru",
+                "nota": 0.0608
+              },
+              {
+                "alimento_id": "taco_4",
+                "nome": "Arroz, tipo 1, cru",
+                "nota": 0.0608
+              },
+              {
+                "alimento_id": "taco_5",
+                "nome": "Arroz, tipo 2, cozido",
+                "nota": 0.0608
+              }
+            ],
+            "vetorial": [
+              {
+                "alimento_id": "taco_3",
+                "nome": "Arroz, tipo 1, cozido",
+                "nota": 0.75
+              },
+              {
+                "alimento_id": "taco_1",
+                "nome": "Arroz, integral, cozido",
+                "nota": 0.7488
+              },
+              {
+                "alimento_id": "taco_2",
+                "nome": "Arroz, integral, cru",
+                "nota": 0.6856
+              },
+              {
+                "alimento_id": "taco_4",
+                "nome": "Arroz, tipo 1, cru",
+                "nota": 0.6823
+              },
+              {
+                "alimento_id": "taco_5",
+                "nome": "Arroz, tipo 2, cozido",
+                "nota": 0.6705
+              }
+            ],
+            "hibrido": [
+              {
+                "alimento_id": "taco_1",
+                "nome": "Arroz, integral, cozido",
+                "nota": 0.0325
+              },
+              {
+                "alimento_id": "taco_3",
+                "nome": "Arroz, tipo 1, cozido",
+                "nota": 0.0325
+              },
+              {
+                "alimento_id": "taco_2",
+                "nome": "Arroz, integral, cru",
+                "nota": 0.0317
+              },
+              {
+                "alimento_id": "taco_4",
+                "nome": "Arroz, tipo 1, cru",
+                "nota": 0.0312
+              },
+              {
+                "alimento_id": "taco_5",
+                "nome": "Arroz, tipo 2, cozido",
+                "nota": 0.0308
+              }
+            ]
+          },
+          "escolhido": "taco_3",
+          "escolhido_nome": "Arroz, tipo 1, cozido",
+          "status": "ok",
+          "calculo": {
+            "medida": "4 × colher de sopa = 4 × 25 g (IBGE POF 2008-2009, cód. 6300101, \"NAO SE APLICA\")",
+            "gramas": 100.0,
+            "kcal_por_100g": 128.25848566666664,
+            "taco_id": 3,
+            "nutrientes": {
+              "kcal": 128.25848566666664,
+              "proteina_g": 2.5208166666666667,
+              "lipidios_g": 0.22699999999999998,
+              "carboidrato_g": 28.059849999999994,
+              "fibra_g": 1.561
+            }
+          }
+        },
+        {
+          "nome": "filé de frango",
+          "quantidade": 1.0,
+          "unidade": "unidade",
+          "consulta": "filé de frango grelhado",
+          "consulta_expandida": "filé de frango grelhado (Frango, peito, sem pele, grelhado)",
+          "recuperacao": {
+            "texto": [
+              {
+                "alimento_id": "taco_410",
+                "nome": "Frango, peito, sem pele, grelhado",
+                "nota": 0.0713
+              },
+              {
+                "alimento_id": "taco_408",
+                "nome": "Frango, peito, sem pele, cozido",
+                "nota": 0.0405
+              },
+              {
+                "alimento_id": "taco_409",
+                "nome": "Frango, peito, sem pele, cru",
+                "nota": 0.0405
+              },
+              {
+                "alimento_id": "taco_346",
+                "nome": "Carne, bovina, contra-filé, sem gordura, grelhado",
+                "nota": 0.0329
+              },
+              {
+                "alimento_id": "taco_358",
+                "nome": "Carne, bovina, filé mingnon, sem gordura, grelhado",
+                "nota": 0.0329
+              }
+            ],
+            "vetorial": [
+              {
+                "alimento_id": "taco_410",
+                "nome": "Frango, peito, sem pele, grelhado",
+                "nota": 0.896
+              },
+              {
+                "alimento_id": "taco_408",
+                "nome": "Frango, peito, sem pele, cozido",
+                "nota": 0.8568
+              },
+              {
+                "alimento_id": "taco_409",
+                "nome": "Frango, peito, sem pele, cru",
+                "nota": 0.8513
+              },
+              {
+                "alimento_id": "taco_398",
+                "nome": "Frango, coxa, sem pele, cozida",
+                "nota": 0.8477
+              },
+              {
+                "alimento_id": "taco_404",
+                "nome": "Frango, inteiro, sem pele, cozido",
+                "nota": 0.8426
+              }
+            ],
+            "hibrido": [
+              {
+                "alimento_id": "taco_410",
+                "nome": "Frango, peito, sem pele, grelhado",
+                "nota": 0.0328
+              },
+              {
+                "alimento_id": "taco_408",
+                "nome": "Frango, peito, sem pele, cozido",
+                "nota": 0.0323
+              },
+              {
+                "alimento_id": "taco_409",
+                "nome": "Frango, peito, sem pele, cru",
+                "nota": 0.0317
+              },
+              {
+                "alimento_id": "taco_398",
+                "nome": "Frango, coxa, sem pele, cozida",
+                "nota": 0.0306
+              },
+              {
+                "alimento_id": "taco_393",
+                "nome": "Frango, caipira, inteiro, sem pele, cozido",
+                "nota": 0.0301
+              }
+            ]
+          },
+          "escolhido": "taco_410",
+          "escolhido_nome": "Frango, peito, sem pele, grelhado",
+          "status": "ok",
+          "calculo": {
+            "medida": "1 × unidade = 1 × 100 g (IBGE POF 2008-2009, cód. 7800402, \"GRELHADO(A)/BRASA/CHURRASCO\")",
+            "gramas": 100.0,
+            "kcal_por_100g": 159.18500719261172,
+            "taco_id": 410,
+            "nutrientes": {
+              "kcal": 159.18500719261172,
+              "proteina_g": 32.03333333333334,
+              "lipidios_g": 2.4836666666666667,
+              "carboidrato_g": 0.0,
+              "fibra_g": null
+            }
+          }
+        }
+      ],
+      "totais": {
+        "kcal": 501.43093272594507,
+        "proteina_g": 47.924150000000004,
+        "lipidios_g": 4.2292000000000005,
+        "carboidrato_g": 66.11474333333332,
+        "fibra_g": null
+      },
+      "consultas_documentos": "Grupo dos feijões | Grupo dos cereais | Grupo das carnes e ovos | alimento in natura ou minimamente processado",
+      "base_documentos": "postgres:ampliada:hibrido(fts_tokens+granite-embedding:278m)",
+      "trechos_recuperados": [
+        {
+          "posicao": 1,
+          "trecho_id": "guia_067",
+          "documento": "Guia Alimentar para a População Brasileira, 2ª edição",
+          "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 3. Dos alimentos à refeição — Grupo dos feijões, p. 66–67",
+          "texto": "Este grupo inclui vários tipos de feijão e outros alimentos do grupo das leguminosas, como ervilhas, lentilhas e grão-de-bico.\nHá muitas variedades de feijão no Brasil: preto, branco, mulatinho, carioca, fradinho, feijão-fava, feijão-de-corda, entre muitos outros. Entre os alimentos que fazem parte do grupo das leguminosas e compartilham propriedades nutricionais e usos culinários com o feijão, os mais consumidos são as ervilhas, as lentilhas e o grão-de-bico. A alternância entre diferentes tipos de feijão e de outras leguminosas amplifica o aporte de nutrientes e, mais importante, traz novos sabores e diversidade para a alimentação.\nA mistura de feijão com arroz é a mais popular no País, mas são várias as preparações apreciadas pelos brasileiros, como tutu à mineira, feijão-\nFeijão carioca\nGrão-de-bico em salada\nFeijão preto\ntropeiro, feijoada, sopa de feijão, acarajé, entre muitas outras. Feijão-branco, feijão-fradinho, ervilhas, lentilhas e grão-de-bico cozidos são consumidos também em saladas.\nO preparo de feijões (e de outras leguminosas) pode ser demorado em face do período prolongado de cozimento. Estratégias que podem abreviar esse tempo incluem lavar os grãos e deixá-los de molho por algumas horas antes do cozimento (neste caso, recomenda-se descartar a água em que o feijão ficou de molho e usar outra para cozinhá-lo). Outra boa alternativa é cozinhá-lo em panela de pressão. Além disso, feijões cozidos em maior quantidade em um único dia podem ser armazenados no congelador para uso em preparações feitas ao longo da semana."
+        },
+        {
+          "posicao": 2,
+          "trecho_id": "cab38_0105",
+          "documento": "Cadernos de Atenção Básica nº 38 — Estratégias para o cuidado da pessoa com doença crônica: obesidade",
+          "referencia": "Cadernos de Atenção Básica nº 38 — Estratégias para o cuidado da pessoa com doença crônica: obesidade (2014), saudável — Grupo, p. 86",
+          "texto": "4.4.2 Diretriz 2 – Cereais, tubérculos e raízes\nGrupo dos alimentos ricos em amido, fonte de energia, que devem ser consumidos com o propósito de repor a energia gasta no desempenho das atividades diárias. Do consumo calórico diário, 55% a 75% (OMS, 2003) devem vir dos carboidratos. Este grupo é a principal fonte deste nutriente e por isso deve compor entre 45% e 65% do valor energético total diário. Os amidos são encontrados nos cereais integrais ou refinados (arroz, milho, trigo, aveia, cevada, centeio e cereais matinais), nas farinhas (arroz, fubá, trigo, mandioca e aveia), nas massas (macarrão, pão, entre outros) e também nas raízes e tubérculos (batata-inglesa, batata-doce, inhame, mandioca e cará). No Anexo E, estão listados os grupos de alimentos e listas de substituições.\n• Um alimento deste grupo deve estar presente em cada refeição, como por exemplo, no café da manhã e no lanche, o pão, a mandioca ou a farinha; no almoço e no jantar, o arroz, a batata, a massa ou a farinha.\n• Também fazem parte desse grupo os biscoitos, porém seu consumo deve ser desestimulado por conterem alto teor de sódio e de gordura.\n• Os cereais integrais, por serem também importantes fontes de fibras, devem, sempre que possível, fazer parte da alimentação diária. O profissional de Saúde deve estimular o consumo de alimentos na forma integral."
+        },
+        {
+          "posicao": 3,
+          "trecho_id": "guia_082",
+          "documento": "Guia Alimentar para a População Brasileira, 2ª edição",
+          "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 3. Dos alimentos à refeição — Grupo das carnes e ovos, p. 81",
+          "texto": "Este grupo inclui carnes de gado, porco, cabrito e cordeiro (as chamadas carnes vermelhas), carnes de aves e de pescados e ovos de galinha e de outras aves.\nCarnes de vários tipos e ovos são frequentemente consumidos no Brasil como acompanhamento do feijão com arroz ou de outros alimentos de origem vegetal, sendo muito valorizados em face do sabor que agregam à refeição. Possuem também em comum o fato de serem ricos em proteína e em vitaminas e minerais. Entretanto, diferenças quanto ao tipo gordura, relação com a saúde, preço e disponibilidade recomendam que carnes vermelhas, de aves, pescados e ovos sejam considerados individualmente nesta seção."
+        },
+        {
+          "posicao": 4,
+          "trecho_id": "guia_023",
+          "documento": "Guia Alimentar para a População Brasileira, 2ª edição",
+          "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 2. A escolha dos alimentos — Alimentos in natura ou minimamente processados, p. 28",
+          "texto": "Limpeza, remoção de partes não comestíveis, secagem, embalagem, pasteurização, resfriamento, congelamento, moagem e fermentação são exemplos de processos mínimos que transformam alimentos in natura em minimamente processados. Note-se que, como em todo processamento mínimo, não há agregação de sal, açúcar, óleos, gorduras ou outras substâncias ao alimento.\nAlimentos in natura tendem a se deteriorar muito rapidamente e esta é a principal razão para que sejam minimamente processados antes de sua aquisição. Processos mínimos aumentam a duração dos alimentos in natura , preservando-os e tornando-os apropriados para armazenamento. E podem também abreviar as etapas da preparação (limpeza e remoção de partes não comestíveis) ou facilitar a sua digestão ou torná-los mais agradáveis ao paladar (moagem, fermentação).\nEm algumas situações, técnicas de processamento mínimo, como o polimento excessivo de grãos, podem diminuir o conteúdo de nutrientes dos alimentos e, nesses casos, deve-se preferir o alimento menos processado (como a farinha de trigo menos refinada e o arroz integral). Entretanto, na grande maioria das vezes, os benefícios do processamento mínimo superam eventuais desvantagens.\nO quadro a seguir define a categoria de alimentos in natura ou minimamente processados e oferece uma lista detalhada de exemplos. Na sequência, são apresentadas as justificativas que amparam a recomendação deste guia de fazer deles a base da alimentação."
+        },
+        {
+          "posicao": 5,
+          "trecho_id": "crianca2_0035",
+          "documento": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos — versão resumida",
+          "referencia": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos — versão resumida (2021), Aditivos e adoçantes — Grupo dos feijões (leguminosas), p. 26",
+          "texto": "Feijão (branco, carioca, feijão-de-corda, feijão-fava, fradinho, jalo-roxo, mulatinho, preto, rajado, roxinho, vermelho), ervilha, grão-de-bico, soja e lentilha. Nutrientes principais Proteínas, fibras, ferro, zinco e vitaminas do complexo B.\nTodos os tipos podem ser dados à criança a partir dos 6 meses. Para evitar gases, recomenda-se fazer remolho no feijão por 8 a 12 horas antes de cozinhar. Os feijões podem ser amassados com garfo e, a partir de 8 meses, a família pode observar se a criança já aceita o grão inteiro sem amassar.\nObservações É comum que os cuidadores observem pedaços de casca de feijão nas fezes da criança. Isso é normal e não é motivo para deixar de oferecê-lo."
+        }
+      ],
+      "resposta": [
+        {
+          "texto": "Você está fazendo uma refeição equilibrada com feijão, arroz e frango grelhado, todos alimentos in natura ou minimamente processados recomendados pelo Guia.",
+          "fontes": [
+            {
+              "trecho_id": "guia_023",
+              "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 2. A escolha dos alimentos — Alimentos in natura ou minimamente processados, p. 28",
+              "texto": "Limpeza, remoção de partes não comestíveis, secagem, embalagem, pasteurização, resfriamento, congelamento, moagem e fermentação são exemplos de processos mínimos que transformam alimentos in natura em minimamente processados. Note-se que, como em todo processamento mínimo, não há agregação de sal, açúcar, óleos, gorduras ou outras substâncias ao alimento.\nAlimentos in natura tendem a se deteriorar muito rapidamente e esta é a principal razão para que sejam minimamente processados antes de sua aquisição. Processos mínimos aumentam a duração dos alimentos in natura , preservando-os e tornando-os apropriados para armazenamento. E podem também abreviar as etapas da preparação (limpeza e remoção de partes não comestíveis) ou facilitar a sua digestão ou torná-los mais agradáveis ao paladar (moagem, fermentação).\nEm algumas situações, técnicas de processamento mínimo, como o polimento excessivo de grãos, podem diminuir o conteúdo de nutrientes dos alimentos e, nesses casos, deve-se preferir o alimento menos processado (como a farinha de trigo menos refinada e o arroz integral). Entretanto, na grande maioria das vezes, os benefícios do processamento mínimo superam eventuais desvantagens.\nO quadro a seguir define a categoria de alimentos in natura ou minimamente processados e oferece uma lista detalhada de exemplos. Na sequência, são apresentadas as justificativas que amparam a recomendação deste guia de fazer deles a base da alimentação."
+            },
+            {
+              "trecho_id": "guia_067",
+              "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 3. Dos alimentos à refeição — Grupo dos feijões, p. 66–67",
+              "texto": "Este grupo inclui vários tipos de feijão e outros alimentos do grupo das leguminosas, como ervilhas, lentilhas e grão-de-bico.\nHá muitas variedades de feijão no Brasil: preto, branco, mulatinho, carioca, fradinho, feijão-fava, feijão-de-corda, entre muitos outros. Entre os alimentos que fazem parte do grupo das leguminosas e compartilham propriedades nutricionais e usos culinários com o feijão, os mais consumidos são as ervilhas, as lentilhas e o grão-de-bico. A alternância entre diferentes tipos de feijão e de outras leguminosas amplifica o aporte de nutrientes e, mais importante, traz novos sabores e diversidade para a alimentação.\nA mistura de feijão com arroz é a mais popular no País, mas são várias as preparações apreciadas pelos brasileiros, como tutu à mineira, feijão-\nFeijão carioca\nGrão-de-bico em salada\nFeijão preto\ntropeiro, feijoada, sopa de feijão, acarajé, entre muitas outras. Feijão-branco, feijão-fradinho, ervilhas, lentilhas e grão-de-bico cozidos são consumidos também em saladas.\nO preparo de feijões (e de outras leguminosas) pode ser demorado em face do período prolongado de cozimento. Estratégias que podem abreviar esse tempo incluem lavar os grãos e deixá-los de molho por algumas horas antes do cozimento (neste caso, recomenda-se descartar a água em que o feijão ficou de molho e usar outra para cozinhá-lo). Outra boa alternativa é cozinhá-lo em panela de pressão. Além disso, feijões cozidos em maior quantidade em um único dia podem ser armazenados no congelador para uso em preparações feitas ao longo da semana."
+            }
+          ]
+        },
+        {
+          "texto": "Tente variar os tipos de feijão para aproveitar diferentes nutrientes e sabores, como sugerido no Guia.",
+          "fontes": [
+            {
+              "trecho_id": "guia_067",
+              "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 3. Dos alimentos à refeição — Grupo dos feijões, p. 66–67",
+              "texto": "Este grupo inclui vários tipos de feijão e outros alimentos do grupo das leguminosas, como ervilhas, lentilhas e grão-de-bico.\nHá muitas variedades de feijão no Brasil: preto, branco, mulatinho, carioca, fradinho, feijão-fava, feijão-de-corda, entre muitos outros. Entre os alimentos que fazem parte do grupo das leguminosas e compartilham propriedades nutricionais e usos culinários com o feijão, os mais consumidos são as ervilhas, as lentilhas e o grão-de-bico. A alternância entre diferentes tipos de feijão e de outras leguminosas amplifica o aporte de nutrientes e, mais importante, traz novos sabores e diversidade para a alimentação.\nA mistura de feijão com arroz é a mais popular no País, mas são várias as preparações apreciadas pelos brasileiros, como tutu à mineira, feijão-\nFeijão carioca\nGrão-de-bico em salada\nFeijão preto\ntropeiro, feijoada, sopa de feijão, acarajé, entre muitas outras. Feijão-branco, feijão-fradinho, ervilhas, lentilhas e grão-de-bico cozidos são consumidos também em saladas.\nO preparo de feijões (e de outras leguminosas) pode ser demorado em face do período prolongado de cozimento. Estratégias que podem abreviar esse tempo incluem lavar os grãos e deixá-los de molho por algumas horas antes do cozimento (neste caso, recomenda-se descartar a água em que o feijão ficou de molho e usar outra para cozinhá-lo). Outra boa alternativa é cozinhá-lo em panela de pressão. Além disso, feijões cozidos em maior quantidade em um único dia podem ser armazenados no congelador para uso em preparações feitas ao longo da semana."
+            }
+          ]
+        }
+      ],
+      "orientacao_status": "ok",
+      "uso_llm": {
+        "chamadas": 5,
+        "tokens_entrada": 4449,
+        "tokens_saida": 300,
+        "latencia_s": 22.58748175099754
+      }
+    },
+    {
+      "consulta": "macaxeira cozida 150g e carne de sol",
+      "pipeline": "v5_rag_ampliado",
+      "segundos": 20.0,
+      "itens": [
+        {
+          "nome": "macaxeira",
+          "quantidade": 150.0,
+          "unidade": "g",
+          "consulta": "macaxeira cozida",
+          "consulta_expandida": "macaxeira cozida (Mandioca, cozida; Mandioca, frita)",
+          "recuperacao": {
+            "texto": [
+              {
+                "alimento_id": "taco_132",
+                "nome": "Mandioca, frita",
+                "nota": 0.0587
+              },
+              {
+                "alimento_id": "taco_129",
+                "nome": "Mandioca, cozida",
+                "nota": 0.0532
+              },
+              {
+                "alimento_id": "taco_361",
+                "nome": "Carne, bovina, fraldinha, com gordura, cozida",
+                "nota": 0.019
+              },
+              {
+                "alimento_id": "taco_365",
+                "nome": "Carne, bovina, língua, cozida",
+                "nota": 0.019
+              },
+              {
+                "alimento_id": "taco_374",
+                "nome": "Carne, bovina, paleta, sem gordura, cozida",
+                "nota": 0.019
+              }
+            ],
+            "vetorial": [
+              {
+                "alimento_id": "taco_129",
+                "nome": "Mandioca, cozida",
+                "nota": 0.855
+              },
+              {
+                "alimento_id": "taco_132",
+                "nome": "Mandioca, frita",
+                "nota": 0.8471
+              },
+              {
+                "alimento_id": "taco_130",
+                "nome": "Mandioca, crua",
+                "nota": 0.7916
+              },
+              {
+                "alimento_id": "taco_131",
+                "nome": "Mandioca, farofa, temperada",
+                "nota": 0.7747
+              },
+              {
+                "alimento_id": "taco_392",
+                "nome": "Frango, caipira, inteiro, com pele, cozido",
+                "nota": 0.7535
+              }
+            ],
+            "hibrido": [
+              {
+                "alimento_id": "taco_129",
+                "nome": "Mandioca, cozida",
+                "nota": 0.0325
+              },
+              {
+                "alimento_id": "taco_132",
+                "nome": "Mandioca, frita",
+                "nota": 0.0325
+              },
+              {
+                "alimento_id": "taco_361",
+                "nome": "Carne, bovina, fraldinha, com gordura, cozida",
+                "nota": 0.0302
+              },
+              {
+                "alimento_id": "taco_398",
+                "nome": "Frango, coxa, sem pele, cozida",
+                "nota": 0.0294
+              },
+              {
+                "alimento_id": "taco_130",
+                "nome": "Mandioca, crua",
+                "nota": 0.0294
+              }
+            ]
+          },
+          "escolhido": "taco_129",
+          "escolhido_nome": "Mandioca, cozida",
+          "status": "ok",
+          "calculo": {
+            "medida": "150 g informados pela pessoa",
+            "gramas": 150.0,
+            "kcal_por_100g": 125.35825000000003,
+            "taco_id": 129,
+            "nutrientes": {
+              "kcal": 188.03737500000005,
+              "proteina_g": 0.8624999999999999,
+              "lipidios_g": 0.4475,
+              "carboidrato_g": 45.135,
+              "fibra_g": 2.335
+            }
+          }
+        },
+        {
+          "nome": "carne de sol",
+          "quantidade": null,
+          "unidade": null,
+          "consulta": "carne de sol",
+          "consulta_expandida": "carne de sol (Carne, bovina, seca, cozida)",
+          "recuperacao": {
+            "texto": [
+              {
+                "alimento_id": "taco_384",
+                "nome": "Carne, bovina, seca, cozida",
+                "nota": 0.072
+              },
+              {
+                "alimento_id": "taco_361",
+                "nome": "Carne, bovina, fraldinha, com gordura, cozida",
+                "nota": 0.0426
+              },
+              {
+                "alimento_id": "taco_365",
+                "nome": "Carne, bovina, língua, cozida",
+                "nota": 0.0426
+              },
+              {
+                "alimento_id": "taco_374",
+                "nome": "Carne, bovina, paleta, sem gordura, cozida",
+                "nota": 0.0426
+              },
+              {
+                "alimento_id": "taco_385",
+                "nome": "Carne, bovina, seca, crua",
+                "nota": 0.0395
+              }
+            ],
+            "vetorial": [
+              {
+                "alimento_id": "taco_384",
+                "nome": "Carne, bovina, seca, cozida",
+                "nota": 0.8865
+              },
+              {
+                "alimento_id": "taco_385",
+                "nome": "Carne, bovina, seca, crua",
+                "nota": 0.8313
+              },
+              {
+                "alimento_id": "taco_326",
+                "nome": "Carne, bovina, acém, moído, cozido",
+                "nota": 0.8302
+              },
+              {
+                "alimento_id": "taco_351",
+                "nome": "Carne, bovina, coxão mole, sem gordura, cozido",
+                "nota": 0.8252
+              },
+              {
+                "alimento_id": "taco_328",
+                "nome": "Carne, bovina, acém, sem gordura, cozido",
+                "nota": 0.8232
+              }
+            ],
+            "hibrido": [
+              {
+                "alimento_id": "taco_384",
+                "nome": "Carne, bovina, seca, cozida",
+                "nota": 0.0328
+              },
+              {
+                "alimento_id": "taco_385",
+                "nome": "Carne, bovina, seca, crua",
+                "nota": 0.0315
+              },
+              {
+                "alimento_id": "taco_361",
+                "nome": "Carne, bovina, fraldinha, com gordura, cozida",
+                "nota": 0.0313
+              },
+              {
+                "alimento_id": "taco_326",
+                "nome": "Carne, bovina, acém, moído, cozido",
+                "nota": 0.0308
+              },
+              {
+                "alimento_id": "taco_328",
+                "nome": "Carne, bovina, acém, sem gordura, cozido",
+                "nota": 0.0299
+              }
+            ]
+          },
+          "escolhido": "taco_361",
+          "escolhido_nome": "Carne, bovina, fraldinha, com gordura, cozida",
+          "status": "sem_medida",
+          "calculo": {
+            "medida": "sem medida caseira correspondente na tabela do IBGE",
+            "gramas": null,
+            "kcal_por_100g": 338.44573333333335,
+            "taco_id": 361,
+            "nutrientes": null
+          }
+        }
+      ],
+      "totais": {
+        "kcal": 188.03737500000005,
+        "proteina_g": 0.8624999999999999,
+        "lipidios_g": 0.4475,
+        "carboidrato_g": 45.135,
+        "fibra_g": 2.335
+      },
+      "consultas_documentos": "Grupo das raízes e tubérculos | Grupo das carnes e ovos | alimento in natura ou minimamente processado",
+      "base_documentos": "postgres:ampliada:hibrido(fts_tokens+granite-embedding:278m)",
+      "trechos_recuperados": [
+        {
+          "posicao": 1,
+          "trecho_id": "guia_074",
+          "documento": "Guia Alimentar para a População Brasileira, 2ª edição",
+          "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 3. Dos alimentos à refeição — Grupo das raízes e tubérculos, p. 71–72",
+          "texto": "Este grupo inclui a mandioca, também conhecida como macaxeira ou aipim, batata ou batata-inglesa, batata-doce, batata-baroa ou mandioquinha, cará e inhame.\nRaízes e tubérculos são alimentos muito versáteis, podendo ser feitos cozidos, assados, ensopados ou na forma de purês. São frequentemente consumidos pelos brasileiros no almoço e no jantar, junto com feijão e arroz, legumes e carnes. Em algumas regiões do Brasil, a mandioca e a batata-doce são consumidas no café da manhã como substitutos do pão. A mandioca, em particular, também é usada no preparo de doces caseiros como pudins e bolos.\nA mandioca consumida na forma de farinha é acompanhamento frequente de peixes, legumes, açaí e vários outros alimentos. A farinha de mandioca também é usada como ingrediente de receitas de pirão, cuscuz, tutu, feijão-tropeiro e farofas. Nas regiões Norte e Nordeste, substitui com frequência o arroz na mistura com o feijão.\nMandioca cozida com cebolinha e/ou salsinha\nPurê de batata-doce\nBatata inglesa ao forno com ervas\nBatata assada\ncom alecrim\nA fécula extraída da mandioca, também conhecida como polvilho ou goma, é usada para o preparo de tapioca e em receitas de pão de queijo. Em algumas regiões do Brasil, a tapioca substitui o pão no café da manhã.\nNa preparação de raízes e tubérculos, como na preparação de todos os alimentos, vale a mesma recomendação quanto ao uso moderado de óleo e de sal e o amplo uso de temperos naturais, incluindo alho, cebola, pimenta, salsa, salsinha e cebolinha. Raízes e tubérculos devem ser preferentemente cozidos ou assados, pois, quando fritos, absorvem grande quantidade de óleo ou gordura.\nRaízes e tubérculos são fontes de carboidratos e fibras e, no caso de algumas variedades, também de minerais e vitaminas, como o potássio e as vitaminas A e C."
+        },
+        {
+          "posicao": 2,
+          "trecho_id": "guia_082",
+          "documento": "Guia Alimentar para a População Brasileira, 2ª edição",
+          "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 3. Dos alimentos à refeição — Grupo das carnes e ovos, p. 81",
+          "texto": "Este grupo inclui carnes de gado, porco, cabrito e cordeiro (as chamadas carnes vermelhas), carnes de aves e de pescados e ovos de galinha e de outras aves.\nCarnes de vários tipos e ovos são frequentemente consumidos no Brasil como acompanhamento do feijão com arroz ou de outros alimentos de origem vegetal, sendo muito valorizados em face do sabor que agregam à refeição. Possuem também em comum o fato de serem ricos em proteína e em vitaminas e minerais. Entretanto, diferenças quanto ao tipo gordura, relação com a saúde, preço e disponibilidade recomendam que carnes vermelhas, de aves, pescados e ovos sejam considerados individualmente nesta seção."
+        },
+        {
+          "posicao": 3,
+          "trecho_id": "guia_023",
+          "documento": "Guia Alimentar para a População Brasileira, 2ª edição",
+          "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 2. A escolha dos alimentos — Alimentos in natura ou minimamente processados, p. 28",
+          "texto": "Limpeza, remoção de partes não comestíveis, secagem, embalagem, pasteurização, resfriamento, congelamento, moagem e fermentação são exemplos de processos mínimos que transformam alimentos in natura em minimamente processados. Note-se que, como em todo processamento mínimo, não há agregação de sal, açúcar, óleos, gorduras ou outras substâncias ao alimento.\nAlimentos in natura tendem a se deteriorar muito rapidamente e esta é a principal razão para que sejam minimamente processados antes de sua aquisição. Processos mínimos aumentam a duração dos alimentos in natura , preservando-os e tornando-os apropriados para armazenamento. E podem também abreviar as etapas da preparação (limpeza e remoção de partes não comestíveis) ou facilitar a sua digestão ou torná-los mais agradáveis ao paladar (moagem, fermentação).\nEm algumas situações, técnicas de processamento mínimo, como o polimento excessivo de grãos, podem diminuir o conteúdo de nutrientes dos alimentos e, nesses casos, deve-se preferir o alimento menos processado (como a farinha de trigo menos refinada e o arroz integral). Entretanto, na grande maioria das vezes, os benefícios do processamento mínimo superam eventuais desvantagens.\nO quadro a seguir define a categoria de alimentos in natura ou minimamente processados e oferece uma lista detalhada de exemplos. Na sequência, são apresentadas as justificativas que amparam a recomendação deste guia de fazer deles a base da alimentação."
+        },
+        {
+          "posicao": 4,
+          "trecho_id": "cab38_0105",
+          "documento": "Cadernos de Atenção Básica nº 38 — Estratégias para o cuidado da pessoa com doença crônica: obesidade",
+          "referencia": "Cadernos de Atenção Básica nº 38 — Estratégias para o cuidado da pessoa com doença crônica: obesidade (2014), saudável — Grupo, p. 86",
+          "texto": "4.4.2 Diretriz 2 – Cereais, tubérculos e raízes\nGrupo dos alimentos ricos em amido, fonte de energia, que devem ser consumidos com o propósito de repor a energia gasta no desempenho das atividades diárias. Do consumo calórico diário, 55% a 75% (OMS, 2003) devem vir dos carboidratos. Este grupo é a principal fonte deste nutriente e por isso deve compor entre 45% e 65% do valor energético total diário. Os amidos são encontrados nos cereais integrais ou refinados (arroz, milho, trigo, aveia, cevada, centeio e cereais matinais), nas farinhas (arroz, fubá, trigo, mandioca e aveia), nas massas (macarrão, pão, entre outros) e também nas raízes e tubérculos (batata-inglesa, batata-doce, inhame, mandioca e cará). No Anexo E, estão listados os grupos de alimentos e listas de substituições.\n• Um alimento deste grupo deve estar presente em cada refeição, como por exemplo, no café da manhã e no lanche, o pão, a mandioca ou a farinha; no almoço e no jantar, o arroz, a batata, a massa ou a farinha.\n• Também fazem parte desse grupo os biscoitos, porém seu consumo deve ser desestimulado por conterem alto teor de sódio e de gordura.\n• Os cereais integrais, por serem também importantes fontes de fibras, devem, sempre que possível, fazer parte da alimentação diária. O profissional de Saúde deve estimular o consumo de alimentos na forma integral."
+        },
+        {
+          "posicao": 5,
+          "trecho_id": "crianca2_0041",
+          "documento": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos — versão resumida",
+          "referencia": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos — versão resumida (2021), Aditivos e adoçantes — Grupo das carnes, p. 28",
+          "texto": "Carnes bovina, de suíno (porco), cabrito, cordeiro, búfalo, aves, coelho, pescados, frutos do mar, ovos de galinha e de outras aves. Também inclui vísceras ou miúdos de animais (fígado bovino e de aves, estômago ou bucho, tripa, moela de frango) e outras partes internas de animais.\nNutrientes principais Proteína, gordura, ferro, zinco e vitamina B12. O fígado contém muito ferro\nAs carnes podem ser preparadas de diversas formas, mas não devem ser oferecidas cruas ou mal passadas. Se forem cozidas, refogadas ou ensopadas, são mais bem aceitas pela criança por ficarem mais úmidas e fáceis de cortar. Deve-se ter cuidado com as espinhas do peixe ou escolher aqueles com espinhas mais fáceis de retirar ou em menor quantidade (cação, pirarucu, pintado, tambaqui, jaú e bagre). Ovos podem ser cozidos, mexidos, pochê ou na forma de omelete, com um pouco de óleo.\nObservações A carne de porco, peixe e clara de ovo podem ser oferecidas para a criança, pois não causam alergia e são boas fontes de nutrientes."
+        }
+      ],
+      "resposta": [
+        {
+          "texto": "A macaxeira cozida é um ótimo escolha, pois é rica em carboidratos e fibras, contribuindo para sua energia diária.",
+          "fontes": [
+            {
+              "trecho_id": "guia_023",
+              "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 2. A escolha dos alimentos — Alimentos in natura ou minimamente processados, p. 28",
+              "texto": "Limpeza, remoção de partes não comestíveis, secagem, embalagem, pasteurização, resfriamento, congelamento, moagem e fermentação são exemplos de processos mínimos que transformam alimentos in natura em minimamente processados. Note-se que, como em todo processamento mínimo, não há agregação de sal, açúcar, óleos, gorduras ou outras substâncias ao alimento.\nAlimentos in natura tendem a se deteriorar muito rapidamente e esta é a principal razão para que sejam minimamente processados antes de sua aquisição. Processos mínimos aumentam a duração dos alimentos in natura , preservando-os e tornando-os apropriados para armazenamento. E podem também abreviar as etapas da preparação (limpeza e remoção de partes não comestíveis) ou facilitar a sua digestão ou torná-los mais agradáveis ao paladar (moagem, fermentação).\nEm algumas situações, técnicas de processamento mínimo, como o polimento excessivo de grãos, podem diminuir o conteúdo de nutrientes dos alimentos e, nesses casos, deve-se preferir o alimento menos processado (como a farinha de trigo menos refinada e o arroz integral). Entretanto, na grande maioria das vezes, os benefícios do processamento mínimo superam eventuais desvantagens.\nO quadro a seguir define a categoria de alimentos in natura ou minimamente processados e oferece uma lista detalhada de exemplos. Na sequência, são apresentadas as justificativas que amparam a recomendação deste guia de fazer deles a base da alimentação."
+            },
+            {
+              "trecho_id": "guia_074",
+              "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 3. Dos alimentos à refeição — Grupo das raízes e tubérculos, p. 71–72",
+              "texto": "Este grupo inclui a mandioca, também conhecida como macaxeira ou aipim, batata ou batata-inglesa, batata-doce, batata-baroa ou mandioquinha, cará e inhame.\nRaízes e tubérculos são alimentos muito versáteis, podendo ser feitos cozidos, assados, ensopados ou na forma de purês. São frequentemente consumidos pelos brasileiros no almoço e no jantar, junto com feijão e arroz, legumes e carnes. Em algumas regiões do Brasil, a mandioca e a batata-doce são consumidas no café da manhã como substitutos do pão. A mandioca, em particular, também é usada no preparo de doces caseiros como pudins e bolos.\nA mandioca consumida na forma de farinha é acompanhamento frequente de peixes, legumes, açaí e vários outros alimentos. A farinha de mandioca também é usada como ingrediente de receitas de pirão, cuscuz, tutu, feijão-tropeiro e farofas. Nas regiões Norte e Nordeste, substitui com frequência o arroz na mistura com o feijão.\nMandioca cozida com cebolinha e/ou salsinha\nPurê de batata-doce\nBatata inglesa ao forno com ervas\nBatata assada\ncom alecrim\nA fécula extraída da mandioca, também conhecida como polvilho ou goma, é usada para o preparo de tapioca e em receitas de pão de queijo. Em algumas regiões do Brasil, a tapioca substitui o pão no café da manhã.\nNa preparação de raízes e tubérculos, como na preparação de todos os alimentos, vale a mesma recomendação quanto ao uso moderado de óleo e de sal e o amplo uso de temperos naturais, incluindo alho, cebola, pimenta, salsa, salsinha e cebolinha. Raízes e tubérculos devem ser preferentemente cozidos ou assados, pois, quando fritos, absorvem grande quantidade de óleo ou gordura.\nRaízes e tubérculos são fontes de carboidratos e fibras e, no caso de algumas variedades, também de minerais e vitaminas, como o potássio e as vitaminas A e C."
+            }
+          ]
+        },
+        {
+          "texto": "A carne de sol pode ser substituída por opções de carnes mais magras, como frango ou peixe, que também são boas fontes de proteína.",
+          "fontes": [
+            {
+              "trecho_id": "guia_082",
+              "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 3. Dos alimentos à refeição — Grupo das carnes e ovos, p. 81",
+              "texto": "Este grupo inclui carnes de gado, porco, cabrito e cordeiro (as chamadas carnes vermelhas), carnes de aves e de pescados e ovos de galinha e de outras aves.\nCarnes de vários tipos e ovos são frequentemente consumidos no Brasil como acompanhamento do feijão com arroz ou de outros alimentos de origem vegetal, sendo muito valorizados em face do sabor que agregam à refeição. Possuem também em comum o fato de serem ricos em proteína e em vitaminas e minerais. Entretanto, diferenças quanto ao tipo gordura, relação com a saúde, preço e disponibilidade recomendam que carnes vermelhas, de aves, pescados e ovos sejam considerados individualmente nesta seção."
+            },
+            {
+              "trecho_id": "crianca2_0041",
+              "referencia": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos — versão resumida (2021), Aditivos e adoçantes — Grupo das carnes, p. 28",
+              "texto": "Carnes bovina, de suíno (porco), cabrito, cordeiro, búfalo, aves, coelho, pescados, frutos do mar, ovos de galinha e de outras aves. Também inclui vísceras ou miúdos de animais (fígado bovino e de aves, estômago ou bucho, tripa, moela de frango) e outras partes internas de animais.\nNutrientes principais Proteína, gordura, ferro, zinco e vitamina B12. O fígado contém muito ferro\nAs carnes podem ser preparadas de diversas formas, mas não devem ser oferecidas cruas ou mal passadas. Se forem cozidas, refogadas ou ensopadas, são mais bem aceitas pela criança por ficarem mais úmidas e fáceis de cortar. Deve-se ter cuidado com as espinhas do peixe ou escolher aqueles com espinhas mais fáceis de retirar ou em menor quantidade (cação, pirarucu, pintado, tambaqui, jaú e bagre). Ovos podem ser cozidos, mexidos, pochê ou na forma de omelete, com um pouco de óleo.\nObservações A carne de porco, peixe e clara de ovo podem ser oferecidas para a criança, pois não causam alergia e são boas fontes de nutrientes."
+            }
+          ]
+        }
+      ],
+      "orientacao_status": "ok",
+      "uso_llm": {
+        "chamadas": 4,
+        "tokens_entrada": 4156,
+        "tokens_saida": 257,
+        "latencia_s": 19.296342959001777
+      }
+    },
+    {
+      "consulta": "duas fatias de pão integral com requeijão",
+      "pipeline": "v5_rag_ampliado",
+      "segundos": 20.0,
+      "itens": [
+        {
+          "nome": "pão",
+          "quantidade": 2.0,
+          "unidade": "fatia",
+          "consulta": "pão",
+          "consulta_expandida": "pão",
+          "recuperacao": {
+            "texto": [
+              {
+                "alimento_id": "taco_53",
+                "nome": "Pão, trigo, francês",
+                "nota": 0.0827
+              },
+              {
+                "alimento_id": "taco_52",
+                "nome": "Pão, trigo, forma, integral",
+                "nota": 0.076
+              },
+              {
+                "alimento_id": "taco_140",
+                "nome": "Pão, de queijo, assado",
+                "nota": 0.0608
+              },
+              {
+                "alimento_id": "taco_141",
+                "nome": "Pão, de queijo, cru",
+                "nota": 0.0608
+              },
+              {
+                "alimento_id": "taco_48",
+                "nome": "Pão, aveia, forma",
+                "nota": 0.0608
+              }
+            ],
+            "vetorial": [
+              {
+                "alimento_id": "taco_53",
+                "nome": "Pão, trigo, francês",
+                "nota": 0.7054
+              },
+              {
+                "alimento_id": "taco_52",
+                "nome": "Pão, trigo, forma, integral",
+                "nota": 0.7053
+              },
+              {
+                "alimento_id": "taco_140",
+                "nome": "Pão, de queijo, assado",
+                "nota": 0.6794
+              },
+              {
+                "alimento_id": "taco_141",
+                "nome": "Pão, de queijo, cru",
+                "nota": 0.6772
+              },
+              {
+                "alimento_id": "taco_384",
+                "nome": "Carne, bovina, seca, cozida",
+                "nota": 0.6751
+              }
+            ],
+            "hibrido": [
+              {
+                "alimento_id": "taco_53",
+                "nome": "Pão, trigo, francês",
+                "nota": 0.0328
+              },
+              {
+                "alimento_id": "taco_52",
+                "nome": "Pão, trigo, forma, integral",
+                "nota": 0.0323
+              },
+              {
+                "alimento_id": "taco_140",
+                "nome": "Pão, de queijo, assado",
+                "nota": 0.0317
+              },
+              {
+                "alimento_id": "taco_141",
+                "nome": "Pão, de queijo, cru",
+                "nota": 0.0312
+              },
+              {
+                "alimento_id": "taco_49",
+                "nome": "Pão, de soja",
+                "nota": 0.0301
+              }
+            ]
+          },
+          "escolhido": "taco_52",
+          "escolhido_nome": "Pão, trigo, forma, integral",
+          "status": "ok",
+          "calculo": {
+            "medida": "2 × fatia = 2 × 25 g (IBGE POF 2008-2009, cód. 8001401, \"NAO SE APLICA\")",
+            "gramas": 50.0,
+            "kcal_por_100g": 253.19361833333332,
+            "taco_id": 52,
+            "nutrientes": {
+              "kcal": 126.59680916666666,
+              "proteina_g": 4.712583333333333,
+              "lipidios_g": 1.8266666666666669,
+              "carboidrato_g": 24.97075,
+              "fibra_g": 3.4416666666666664
+            }
+          }
+        },
+        {
+          "nome": "requeijão",
+          "quantidade": null,
+          "unidade": null,
+          "consulta": "requeijão",
+          "consulta_expandida": "requeijão (Queijo, requeijão, cremoso)",
+          "recuperacao": {
+            "texto": [
+              {
+                "alimento_id": "taco_468",
+                "nome": "Queijo, requeijão, cremoso",
+                "nota": 0.0659
+              },
+              {
+                "alimento_id": "taco_140",
+                "nome": "Pão, de queijo, assado",
+                "nota": 0.0203
+              },
+              {
+                "alimento_id": "taco_141",
+                "nome": "Pão, de queijo, cru",
+                "nota": 0.0203
+              },
+              {
+                "alimento_id": "taco_461",
+                "nome": "Queijo, minas, frescal",
+                "nota": 0.0203
+              },
+              {
+                "alimento_id": "taco_462",
+                "nome": "Queijo, minas, meia cura",
+                "nota": 0.0203
+              }
+            ],
+            "vetorial": [
+              {
+                "alimento_id": "taco_468",
+                "nome": "Queijo, requeijão, cremoso",
+                "nota": 0.8774
+              },
+              {
+                "alimento_id": "taco_141",
+                "nome": "Pão, de queijo, cru",
+                "nota": 0.7911
+              },
+              {
+                "alimento_id": "taco_469",
+                "nome": "Queijo, ricota",
+                "nota": 0.7881
+              },
+              {
+                "alimento_id": "taco_464",
+                "nome": "Queijo, parmesão",
+                "nota": 0.7866
+              },
+              {
+                "alimento_id": "taco_140",
+                "nome": "Pão, de queijo, assado",
+                "nota": 0.7857
+              }
+            ],
+            "hibrido": [
+              {
+                "alimento_id": "taco_468",
+                "nome": "Queijo, requeijão, cremoso",
+                "nota": 0.0328
+              },
+              {
+                "alimento_id": "taco_141",
+                "nome": "Pão, de queijo, cru",
+                "nota": 0.032
+              },
+              {
+                "alimento_id": "taco_140",
+                "nome": "Pão, de queijo, assado",
+                "nota": 0.0315
+              },
+              {
+                "alimento_id": "taco_461",
+                "nome": "Queijo, minas, frescal",
+                "nota": 0.0308
+              },
+              {
+                "alimento_id": "taco_464",
+                "nome": "Queijo, parmesão",
+                "nota": 0.0306
+              }
+            ]
+          },
+          "escolhido": "taco_468",
+          "escolhido_nome": "Queijo, requeijão, cremoso",
+          "status": "ok",
+          "calculo": {
+            "medida": "1 × porcao = 1 × 45 g (IBGE POF 2008-2009, cód. 7902901, \"NAO SE APLICA\")",
+            "gramas": 45.0,
+            "kcal_por_100g": 256.57814866666666,
+            "taco_id": 468,
+            "nutrientes": {
+              "kcal": 115.4601669,
+              "proteina_g": 4.333296,
+              "lipidios_g": 10.54845,
+              "carboidrato_g": 1.0946040000000001,
+              "fibra_g": null
+            }
+          }
+        }
+      ],
+      "totais": {
+        "kcal": 242.05697606666666,
+        "proteina_g": 9.045879333333332,
+        "lipidios_g": 12.375116666666667,
+        "carboidrato_g": 26.065354,
+        "fibra_g": null
+      },
+      "consultas_documentos": "Grupo dos cereais | Grupo do leite e queijos | alimento ultraprocessado | alimento processado",
+      "base_documentos": "postgres:ampliada:hibrido(fts_tokens+granite-embedding:278m)",
+      "trechos_recuperados": [
+        {
+          "posicao": 1,
+          "trecho_id": "cab38_0105",
+          "documento": "Cadernos de Atenção Básica nº 38 — Estratégias para o cuidado da pessoa com doença crônica: obesidade",
+          "referencia": "Cadernos de Atenção Básica nº 38 — Estratégias para o cuidado da pessoa com doença crônica: obesidade (2014), saudável — Grupo, p. 86",
+          "texto": "4.4.2 Diretriz 2 – Cereais, tubérculos e raízes\nGrupo dos alimentos ricos em amido, fonte de energia, que devem ser consumidos com o propósito de repor a energia gasta no desempenho das atividades diárias. Do consumo calórico diário, 55% a 75% (OMS, 2003) devem vir dos carboidratos. Este grupo é a principal fonte deste nutriente e por isso deve compor entre 45% e 65% do valor energético total diário. Os amidos são encontrados nos cereais integrais ou refinados (arroz, milho, trigo, aveia, cevada, centeio e cereais matinais), nas farinhas (arroz, fubá, trigo, mandioca e aveia), nas massas (macarrão, pão, entre outros) e também nas raízes e tubérculos (batata-inglesa, batata-doce, inhame, mandioca e cará). No Anexo E, estão listados os grupos de alimentos e listas de substituições.\n• Um alimento deste grupo deve estar presente em cada refeição, como por exemplo, no café da manhã e no lanche, o pão, a mandioca ou a farinha; no almoço e no jantar, o arroz, a batata, a massa ou a farinha.\n• Também fazem parte desse grupo os biscoitos, porém seu consumo deve ser desestimulado por conterem alto teor de sódio e de gordura.\n• Os cereais integrais, por serem também importantes fontes de fibras, devem, sempre que possível, fazer parte da alimentação diária. O profissional de Saúde deve estimular o consumo de alimentos na forma integral."
+        },
+        {
+          "posicao": 2,
+          "trecho_id": "guia_081",
+          "documento": "Guia Alimentar para a População Brasileira, 2ª edição",
+          "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 3. Dos alimentos à refeição — Grupo do leite e queijos, p. 79–80",
+          "texto": "Este grupo inclui alimentos minimamente processados, como leite de vaca, coalhadas e iogurtes naturais; e alimentos processados, como queijos.\nNo Brasil, o leite de vaca é consumido frequentemente na primeira refeição do dia, puro, com frutas ou com café. É também usado como ingrediente de cremes, tortas e bolos e outras preparações culinárias doces ou salgadas. O consumo de iogurtes naturais, alimentos resultantes da fermentação do leite, embora ainda reduzido, é crescente no País. Queijos são consumidos, sobretudo, como parte de preparações culinárias feitas com base em alimentos minimamente processados, como na macarronada com molho de tomate ou na polenta feita com farinha de milho.\nVitamina de mamão\ncom leite de vaca\nIogurte natural\ncom fruta\nCopo de leite de vaca\nLeite puro\nLeite e iogurtes naturais são ricos em proteínas, em algumas vitaminas (em especial, a vitamina A) e, principalmente, em cálcio. Quando na forma integral, são também ricos em gorduras, em particular em gorduras não saudáveis (gorduras saturadas). Versões sem gordura ou com menos gordura (desnatadas ou semidesnatadas) podem ser mais adequadas para os adultos.\nQueijos são também ricos em proteínas, vitamina A e cálcio. Entretanto, além do conteúdo elevado de gorduras saturadas próprio do leite, são produtos com alta densidade de energia (em função da perda de água durante o processamento) e com alta concentração de sódio (devido à adição de sal). Por isso, queijos, como todos os alimentos processados, devem ser consumidos sempre em pequenas quantidades, como parte ou acompanhamento de preparações culinárias com base em alimentos in natura ou minimamente processados.\nBebidas lácteas e iogurtes adoçados e adicionados de corantes e saborizantes são alimentos ultraprocessados e, como tal, devem ser evitados."
+        },
+        {
+          "posicao": 3,
+          "trecho_id": "guia_036",
+          "documento": "Guia Alimentar para a População Brasileira, 2ª edição",
+          "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 2. A escolha dos alimentos — Evite alimentos ultraprocessados, p. 39–40",
+          "texto": "Devido a seus ingredientes, alimentos ultraprocessados – como biscoitos recheados, salgadinhos “de pacote”, refrigerantes e macarrão “instantâneo” – são nutricionalmente desbalanceados. Por conta de sua formulação e apresentação, tendem a ser consumidos em excesso e a substituir alimentos in natura ou minimamente processados. As formas de produção, distribuição, comercialização e consumo afetam de modo desfavorável a cultura, a vida social e o meio ambiente\nAlimentos ultraprocessados incluem biscoitos recheados e salgadinhos “de\npacote”, refrigerantes e macarrão “instantâneo”\nA fabricação de alimentos ultraprocessados, feita em geral por indústrias de grande porte, envolve diversas etapas e técnicas de processamento e muitos ingredientes, incluindo sal, açúcar, óleos e gorduras e substâncias de uso exclusivamente industrial.\nIngredientes de uso industrial comuns nesses produtos incluem proteínas de soja e do leite, extratos de carnes, substâncias obtidas com o processamento adicional de óleos, gorduras, carboidratos e proteínas, bem\ncomo substâncias sintetizadas em laboratório a partir de alimentos e de outras fontes orgânicas como petróleo e carvão. Muitas dessas substâncias sintetizadas atuam como aditivos alimentares cuja função é estender a duração dos alimentos ultraprocessados ou, mais frequentemente, dotá-los de cor, sabor, aroma e textura que os tornem extremamente atraentes.\nQuando presentes, alimentos in natura ou minimamente processados representam proporção reduzida dos ingredientes de produtos ultraprocessados."
+        },
+        {
+          "posicao": 4,
+          "trecho_id": "guia_033",
+          "documento": "Guia Alimentar para a População Brasileira, 2ª edição",
+          "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 2. A escolha dos alimentos — Alimentos processados, p. 36–37",
+          "texto": "Limite o uso de alimentos processados, consumindo-os, em pequenas quantidades, como ingredientes de preparações culinárias ou como parte de refeições baseadas em alimentos in natura ou minimamente processados\nOs ingredientes e métodos usados na fabricação de alimentos processados – como conservas de legumes, compota de frutas, queijos e pães – alteram de modo desfavorável a composição nutricional dos alimentos dos quais derivam.\nAlimentos processados incluem alimentos em conserva, frutas em calda, queijos e pães feitos de farinha de trigo, leveduras, água e sal\nAlimentos processados são produtos relativamente simples e antigos fabricados essencialmente com a adição de sal ou açúcar (ou outra substância de uso culinário como óleo ou vinagre) a um alimento in natura ou minimamente processado. As técnicas de processamento desses produtos se assemelham a técnicas culinárias, podendo incluir cozimento, secagem, fermentação, acondicionamento dos alimentos em latas ou vidros e uso de métodos de preservação como salga, salmoura, cura e defumação. Alimentos processados em geral são facilmente reconhecidos como versões modificadas do alimento original.\nAlimentos processados incluem conservas de alimentos inteiros preservados em salmoura ou em solução de sal e vinagre, frutas inteiras preservadas em açúcar, vários tipos de carne adicionada de sal e peixes conservados em sal ou óleo, queijos feitos de leite e sal (e micro-organismos usados para fermentar o leite) e pães feitos de farinha de trigo, água e sal (e leveduras usadas para fermentar a farinha)."
+        },
+        {
+          "posicao": 5,
+          "trecho_id": "guia_069",
+          "documento": "Guia Alimentar para a População Brasileira, 2ª edição",
+          "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 3. Dos alimentos à refeição — Grupo dos cereais, p. 68",
+          "texto": "Este grupo abrange arroz, milho (incluindo grãos e farinha) e trigo (incluindo grãos, farinha, macarrão e pães), além de outros cereais, como a aveia e o centeio."
+        }
+      ],
+      "resposta": [
+        {
+          "texto": "O pão integral é um bom escolha, pois é um alimento minimamente processado que fornece energia e fibras. No entanto, o requeijão adicionado pode ser reduzido para menosar a ingestão de gorduras.",
+          "fontes": [
+            {
+              "trecho_id": "guia_081",
+              "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 3. Dos alimentos à refeição — Grupo do leite e queijos, p. 79–80",
+              "texto": "Este grupo inclui alimentos minimamente processados, como leite de vaca, coalhadas e iogurtes naturais; e alimentos processados, como queijos.\nNo Brasil, o leite de vaca é consumido frequentemente na primeira refeição do dia, puro, com frutas ou com café. É também usado como ingrediente de cremes, tortas e bolos e outras preparações culinárias doces ou salgadas. O consumo de iogurtes naturais, alimentos resultantes da fermentação do leite, embora ainda reduzido, é crescente no País. Queijos são consumidos, sobretudo, como parte de preparações culinárias feitas com base em alimentos minimamente processados, como na macarronada com molho de tomate ou na polenta feita com farinha de milho.\nVitamina de mamão\ncom leite de vaca\nIogurte natural\ncom fruta\nCopo de leite de vaca\nLeite puro\nLeite e iogurtes naturais são ricos em proteínas, em algumas vitaminas (em especial, a vitamina A) e, principalmente, em cálcio. Quando na forma integral, são também ricos em gorduras, em particular em gorduras não saudáveis (gorduras saturadas). Versões sem gordura ou com menos gordura (desnatadas ou semidesnatadas) podem ser mais adequadas para os adultos.\nQueijos são também ricos em proteínas, vitamina A e cálcio. Entretanto, além do conteúdo elevado de gorduras saturadas próprio do leite, são produtos com alta densidade de energia (em função da perda de água durante o processamento) e com alta concentração de sódio (devido à adição de sal). Por isso, queijos, como todos os alimentos processados, devem ser consumidos sempre em pequenas quantidades, como parte ou acompanhamento de preparações culinárias com base em alimentos in natura ou minimamente processados.\nBebidas lácteas e iogurtes adoçados e adicionados de corantes e saborizantes são alimentos ultraprocessados e, como tal, devem ser evitados."
+            },
+            {
+              "trecho_id": "guia_036",
+              "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 2. A escolha dos alimentos — Evite alimentos ultraprocessados, p. 39–40",
+              "texto": "Devido a seus ingredientes, alimentos ultraprocessados – como biscoitos recheados, salgadinhos “de pacote”, refrigerantes e macarrão “instantâneo” – são nutricionalmente desbalanceados. Por conta de sua formulação e apresentação, tendem a ser consumidos em excesso e a substituir alimentos in natura ou minimamente processados. As formas de produção, distribuição, comercialização e consumo afetam de modo desfavorável a cultura, a vida social e o meio ambiente\nAlimentos ultraprocessados incluem biscoitos recheados e salgadinhos “de\npacote”, refrigerantes e macarrão “instantâneo”\nA fabricação de alimentos ultraprocessados, feita em geral por indústrias de grande porte, envolve diversas etapas e técnicas de processamento e muitos ingredientes, incluindo sal, açúcar, óleos e gorduras e substâncias de uso exclusivamente industrial.\nIngredientes de uso industrial comuns nesses produtos incluem proteínas de soja e do leite, extratos de carnes, substâncias obtidas com o processamento adicional de óleos, gorduras, carboidratos e proteínas, bem\ncomo substâncias sintetizadas em laboratório a partir de alimentos e de outras fontes orgânicas como petróleo e carvão. Muitas dessas substâncias sintetizadas atuam como aditivos alimentares cuja função é estender a duração dos alimentos ultraprocessados ou, mais frequentemente, dotá-los de cor, sabor, aroma e textura que os tornem extremamente atraentes.\nQuando presentes, alimentos in natura ou minimamente processados representam proporção reduzida dos ingredientes de produtos ultraprocessados."
+            }
+          ]
+        },
+        {
+          "texto": "Tente incluir mais alimentos in natura ou minimamente processados em suas refeições, como legumes e frutas, que são ricos em nutrientes essenciais.",
+          "fontes": [
+            {
+              "trecho_id": "guia_036",
+              "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 2. A escolha dos alimentos — Evite alimentos ultraprocessados, p. 39–40",
+              "texto": "Devido a seus ingredientes, alimentos ultraprocessados – como biscoitos recheados, salgadinhos “de pacote”, refrigerantes e macarrão “instantâneo” – são nutricionalmente desbalanceados. Por conta de sua formulação e apresentação, tendem a ser consumidos em excesso e a substituir alimentos in natura ou minimamente processados. As formas de produção, distribuição, comercialização e consumo afetam de modo desfavorável a cultura, a vida social e o meio ambiente\nAlimentos ultraprocessados incluem biscoitos recheados e salgadinhos “de\npacote”, refrigerantes e macarrão “instantâneo”\nA fabricação de alimentos ultraprocessados, feita em geral por indústrias de grande porte, envolve diversas etapas e técnicas de processamento e muitos ingredientes, incluindo sal, açúcar, óleos e gorduras e substâncias de uso exclusivamente industrial.\nIngredientes de uso industrial comuns nesses produtos incluem proteínas de soja e do leite, extratos de carnes, substâncias obtidas com o processamento adicional de óleos, gorduras, carboidratos e proteínas, bem\ncomo substâncias sintetizadas em laboratório a partir de alimentos e de outras fontes orgânicas como petróleo e carvão. Muitas dessas substâncias sintetizadas atuam como aditivos alimentares cuja função é estender a duração dos alimentos ultraprocessados ou, mais frequentemente, dotá-los de cor, sabor, aroma e textura que os tornem extremamente atraentes.\nQuando presentes, alimentos in natura ou minimamente processados representam proporção reduzida dos ingredientes de produtos ultraprocessados."
+            }
+          ]
+        }
+      ],
+      "orientacao_status": "ok",
+      "uso_llm": {
+        "chamadas": 4,
+        "tokens_entrada": 4046,
+        "tokens_saida": 257,
+        "latencia_s": 19.187135500003933
+      }
+    },
+    {
+      "consulta": "almocei arroz integral, lentilha e uma maçã de sobremesa",
+      "pipeline": "v5_rag_ampliado",
+      "segundos": 43.2,
+      "itens": [
+        {
+          "nome": "arroz integral",
+          "quantidade": null,
+          "unidade": null,
+          "consulta": "arroz integral",
+          "consulta_expandida": "arroz integral (Arroz, integral, cozido)",
+          "recuperacao": {
+            "texto": [
+              {
+                "alimento_id": "taco_1",
+                "nome": "Arroz, integral, cozido",
+                "nota": 0.076
+              },
+              {
+                "alimento_id": "taco_3",
+                "nome": "Arroz, tipo 1, cozido",
+                "nota": 0.0507
+              },
+              {
+                "alimento_id": "taco_5",
+                "nome": "Arroz, tipo 2, cozido",
+                "nota": 0.0456
+              },
+              {
+                "alimento_id": "taco_2",
+                "nome": "Arroz, integral, cru",
+                "nota": 0.0405
+              },
+              {
+                "alimento_id": "taco_100",
+                "nome": "Brócolis, cozido",
+                "nota": 0.0253
+              }
+            ],
+            "vetorial": [
+              {
+                "alimento_id": "taco_1",
+                "nome": "Arroz, integral, cozido",
+                "nota": 0.8922
+              },
+              {
+                "alimento_id": "taco_2",
+                "nome": "Arroz, integral, cru",
+                "nota": 0.8454
+              },
+              {
+                "alimento_id": "taco_3",
+                "nome": "Arroz, tipo 1, cozido",
+                "nota": 0.8045
+              },
+              {
+                "alimento_id": "taco_52",
+                "nome": "Pão, trigo, forma, integral",
+                "nota": 0.7876
+              },
+              {
+                "alimento_id": "taco_490",
+                "nome": "Ovo, de galinha, inteiro, frito",
+                "nota": 0.7609
+              }
+            ],
+            "hibrido": [
+              {
+                "alimento_id": "taco_1",
+                "nome": "Arroz, integral, cozido",
+                "nota": 0.0328
+              },
+              {
+                "alimento_id": "taco_3",
+                "nome": "Arroz, tipo 1, cozido",
+                "nota": 0.032
+              },
+              {
+                "alimento_id": "taco_2",
+                "nome": "Arroz, integral, cru",
+                "nota": 0.0318
+              },
+              {
+                "alimento_id": "taco_100",
+                "nome": "Brócolis, cozido",
+                "nota": 0.0289
+              },
+              {
+                "alimento_id": "taco_5",
+                "nome": "Arroz, tipo 2, cozido",
+                "nota": 0.0287
+              }
+            ]
+          },
+          "escolhido": "taco_1",
+          "escolhido_nome": "Arroz, integral, cozido",
+          "status": "ok",
+          "calculo": {
+            "medida": "1 × porcao = 1 × 198 g (IBGE POF 2008-2009, cód. 6300201, \"NAO SE APLICA\")",
+            "gramas": 198.0,
+            "kcal_por_100g": 123.53489250000001,
+            "taco_id": 1,
+            "nutrientes": {
+              "kcal": 244.59908715000003,
+              "proteina_g": 5.124735,
+              "lipidios_g": 1.9806599999999999,
+              "carboidrato_g": 51.103305,
+              "fibra_g": 5.443680000000001
+            }
+          }
+        },
+        {
+          "nome": "lentilha",
+          "quantidade": null,
+          "unidade": null,
+          "consulta": "lentilha",
+          "consulta_expandida": "lentilha (Lentilha, cozida)",
+          "recuperacao": {
+            "texto": [
+              {
+                "alimento_id": "taco_577",
+                "nome": "Lentilha, cozida",
+                "nota": 0.076
+              },
+              {
+                "alimento_id": "taco_129",
+                "nome": "Mandioca, cozida",
+                "nota": 0.038
+              },
+              {
+                "alimento_id": "taco_361",
+                "nome": "Carne, bovina, fraldinha, com gordura, cozida",
+                "nota": 0.038
+              },
+              {
+                "alimento_id": "taco_365",
+                "nome": "Carne, bovina, língua, cozida",
+                "nota": 0.038
+              },
+              {
+                "alimento_id": "taco_374",
+                "nome": "Carne, bovina, paleta, sem gordura, cozida",
+                "nota": 0.038
+              }
+            ],
+            "vetorial": [
+              {
+                "alimento_id": "taco_577",
+                "nome": "Lentilha, cozida",
+                "nota": 0.8454
+              },
+              {
+                "alimento_id": "taco_578",
+                "nome": "Lentilha, crua",
+                "nota": 0.7619
+              },
+              {
+                "alimento_id": "taco_569",
+                "nome": "Feijão, rajado, cozido",
+                "nota": 0.7418
+              },
+              {
+                "alimento_id": "taco_563",
+                "nome": "Feijão, fradinho, cozido",
+                "nota": 0.7396
+              },
+              {
+                "alimento_id": "taco_571",
+                "nome": "Feijão, rosinha, cozido",
+                "nota": 0.7362
+              }
+            ],
+            "hibrido": [
+              {
+                "alimento_id": "taco_577",
+                "nome": "Lentilha, cozida",
+                "nota": 0.0328
+              },
+              {
+                "alimento_id": "taco_578",
+                "nome": "Lentilha, crua",
+                "nota": 0.03
+              },
+              {
+                "alimento_id": "taco_361",
+                "nome": "Carne, bovina, fraldinha, com gordura, cozida",
+                "nota": 0.0298
+              },
+              {
+                "alimento_id": "taco_384",
+                "nome": "Carne, bovina, seca, cozida",
+                "nota": 0.0296
+              },
+              {
+                "alimento_id": "taco_129",
+                "nome": "Mandioca, cozida",
+                "nota": 0.0295
+              }
+            ]
+          },
+          "escolhido": "taco_577",
+          "escolhido_nome": "Lentilha, cozida",
+          "status": "ok",
+          "calculo": {
+            "medida": "1 × porcao = 1 × 48 g (IBGE POF 2008-2009, cód. 6302901, \"NAO SE APLICA\")",
+            "gramas": 48.0,
+            "kcal_por_100g": 92.63876625229915,
+            "taco_id": 577,
+            "nutrientes": {
+              "kcal": 44.46660780110359,
+              "proteina_g": 3.029,
+              "lipidios_g": 0.25184,
+              "carboidrato_g": 7.825079999999995,
+              "fibra_g": 3.7739199999999995
+            }
+          }
+        },
+        {
+          "nome": "maçã",
+          "quantidade": 1.0,
+          "unidade": "unidade",
+          "consulta": "maçã",
+          "consulta_expandida": "maçã (Maçã, Fuji, com casca, crua)",
+          "recuperacao": {
+            "texto": [
+              {
+                "alimento_id": "taco_222",
+                "nome": "Maçã, Fuji, com casca, crua",
+                "nota": 0.0684
+              },
+              {
+                "alimento_id": "taco_221",
+                "nome": "Maçã, Argentina, com casca, crua",
+                "nota": 0.0494
+              },
+              {
+                "alimento_id": "taco_178",
+                "nome": "Banana, maçã, crua",
+                "nota": 0.0342
+              },
+              {
+                "alimento_id": "taco_130",
+                "nome": "Mandioca, crua",
+                "nota": 0.019
+              },
+              {
+                "alimento_id": "taco_175",
+                "nome": "Banana, da terra, crua",
+                "nota": 0.019
+              }
+            ],
+            "vetorial": [
+              {
+                "alimento_id": "taco_222",
+                "nome": "Maçã, Fuji, com casca, crua",
+                "nota": 0.9173
+              },
+              {
+                "alimento_id": "taco_221",
+                "nome": "Maçã, Argentina, com casca, crua",
+                "nota": 0.7855
+              },
+              {
+                "alimento_id": "taco_178",
+                "nome": "Banana, maçã, crua",
+                "nota": 0.7649
+              },
+              {
+                "alimento_id": "taco_131",
+                "nome": "Mandioca, farofa, temperada",
+                "nota": 0.7372
+              },
+              {
+                "alimento_id": "taco_177",
+                "nome": "Banana, figo, crua",
+                "nota": 0.736
+              }
+            ],
+            "hibrido": [
+              {
+                "alimento_id": "taco_222",
+                "nome": "Maçã, Fuji, com casca, crua",
+                "nota": 0.0328
+              },
+              {
+                "alimento_id": "taco_221",
+                "nome": "Maçã, Argentina, com casca, crua",
+                "nota": 0.0323
+              },
+              {
+                "alimento_id": "taco_178",
+                "nome": "Banana, maçã, crua",
+                "nota": 0.0317
+              },
+              {
+                "alimento_id": "taco_177",
+                "nome": "Banana, figo, crua",
+                "nota": 0.0305
+              },
+              {
+                "alimento_id": "taco_130",
+                "nome": "Mandioca, crua",
+                "nota": 0.0295
+              }
+            ]
+          },
+          "escolhido": "taco_222",
+          "escolhido_nome": "Maçã, Fuji, com casca, crua",
+          "status": "ok",
+          "calculo": {
+            "medida": "1 × unidade = 1 × 150 g (IBGE POF 2008-2009, cód. 6803001, \"NAO SE APLICA\")",
+            "gramas": 150.0,
+            "kcal_por_100g": 55.51520000000005,
+            "taco_id": 222,
+            "nutrientes": {
+              "kcal": 83.27280000000007,
+              "proteina_g": 0.43000000000000005,
+              "lipidios_g": 0.0,
+              "carboidrato_g": 22.73000000000001,
+              "fibra_g": 2.02
+            }
+          }
+        }
+      ],
+      "totais": {
+        "kcal": 372.3384949511037,
+        "proteina_g": 8.583735,
+        "lipidios_g": 2.2325,
+        "carboidrato_g": 81.65838500000001,
+        "fibra_g": 11.2376
+      },
+      "consultas_documentos": "Grupo dos cereais | Grupo dos feijões | Grupo das frutas | alimento in natura ou minimamente processado",
+      "base_documentos": "postgres:ampliada:hibrido(fts_tokens+granite-embedding:278m)",
+      "trechos_recuperados": [
+        {
+          "posicao": 1,
+          "trecho_id": "cab38_0105",
+          "documento": "Cadernos de Atenção Básica nº 38 — Estratégias para o cuidado da pessoa com doença crônica: obesidade",
+          "referencia": "Cadernos de Atenção Básica nº 38 — Estratégias para o cuidado da pessoa com doença crônica: obesidade (2014), saudável — Grupo, p. 86",
+          "texto": "4.4.2 Diretriz 2 – Cereais, tubérculos e raízes\nGrupo dos alimentos ricos em amido, fonte de energia, que devem ser consumidos com o propósito de repor a energia gasta no desempenho das atividades diárias. Do consumo calórico diário, 55% a 75% (OMS, 2003) devem vir dos carboidratos. Este grupo é a principal fonte deste nutriente e por isso deve compor entre 45% e 65% do valor energético total diário. Os amidos são encontrados nos cereais integrais ou refinados (arroz, milho, trigo, aveia, cevada, centeio e cereais matinais), nas farinhas (arroz, fubá, trigo, mandioca e aveia), nas massas (macarrão, pão, entre outros) e também nas raízes e tubérculos (batata-inglesa, batata-doce, inhame, mandioca e cará). No Anexo E, estão listados os grupos de alimentos e listas de substituições.\n• Um alimento deste grupo deve estar presente em cada refeição, como por exemplo, no café da manhã e no lanche, o pão, a mandioca ou a farinha; no almoço e no jantar, o arroz, a batata, a massa ou a farinha.\n• Também fazem parte desse grupo os biscoitos, porém seu consumo deve ser desestimulado por conterem alto teor de sódio e de gordura.\n• Os cereais integrais, por serem também importantes fontes de fibras, devem, sempre que possível, fazer parte da alimentação diária. O profissional de Saúde deve estimular o consumo de alimentos na forma integral."
+        },
+        {
+          "posicao": 2,
+          "trecho_id": "guia_067",
+          "documento": "Guia Alimentar para a População Brasileira, 2ª edição",
+          "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 3. Dos alimentos à refeição — Grupo dos feijões, p. 66–67",
+          "texto": "Este grupo inclui vários tipos de feijão e outros alimentos do grupo das leguminosas, como ervilhas, lentilhas e grão-de-bico.\nHá muitas variedades de feijão no Brasil: preto, branco, mulatinho, carioca, fradinho, feijão-fava, feijão-de-corda, entre muitos outros. Entre os alimentos que fazem parte do grupo das leguminosas e compartilham propriedades nutricionais e usos culinários com o feijão, os mais consumidos são as ervilhas, as lentilhas e o grão-de-bico. A alternância entre diferentes tipos de feijão e de outras leguminosas amplifica o aporte de nutrientes e, mais importante, traz novos sabores e diversidade para a alimentação.\nA mistura de feijão com arroz é a mais popular no País, mas são várias as preparações apreciadas pelos brasileiros, como tutu à mineira, feijão-\nFeijão carioca\nGrão-de-bico em salada\nFeijão preto\ntropeiro, feijoada, sopa de feijão, acarajé, entre muitas outras. Feijão-branco, feijão-fradinho, ervilhas, lentilhas e grão-de-bico cozidos são consumidos também em saladas.\nO preparo de feijões (e de outras leguminosas) pode ser demorado em face do período prolongado de cozimento. Estratégias que podem abreviar esse tempo incluem lavar os grãos e deixá-los de molho por algumas horas antes do cozimento (neste caso, recomenda-se descartar a água em que o feijão ficou de molho e usar outra para cozinhá-lo). Outra boa alternativa é cozinhá-lo em panela de pressão. Além disso, feijões cozidos em maior quantidade em um único dia podem ser armazenados no congelador para uso em preparações feitas ao longo da semana."
+        },
+        {
+          "posicao": 3,
+          "trecho_id": "guia_078",
+          "documento": "Guia Alimentar para a População Brasileira, 2ª edição",
+          "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 3. Dos alimentos à refeição — Grupo das frutas, p. 76–77",
+          "texto": "O Brasil possui enorme variedade de frutas: abacate, abacaxi, abiu, açaí, acerola, ameixa, amora, araçá, araticum, atemoia, banana, bacuri, cacau, cagaita, cajá, caqui, carambola, ciriguela, cupuaçu, figo, fruta-pão, goiaba, graviola, figo, jabuticaba, jaca, jambo, jenipapo, laranja, limão, maçã, mamão, manga, maracujá, murici, pequi, pitanga, pitomba, romã, tamarindo, tangerina, uva.\nValem para frutas as mesmas observações feitas para legumes e verduras quanto ao menor preço e mais sabor dos alimentos cultivados localmente e adquiridos no período de safra. Frutas produzidas em sistemas agroecológicos são particularmente saborosas, preservam o meio ambiente e promovem saúde.\nElas podem ser consumidas frescas ou secas (desidratadas), como parte das refeições\nSalada de folhas com manga\nSalada de frutas\nFrutas variadas\nprincipais ou como pequenas refeições. Nas refeições principais, são componentes importantes do café da manhã e, no almoço e no jantar, podem ser usadas em saladas ou como sobremesas. Em algumas regiões do Brasil, são consumidas com peixe e farinha de mandioca (açaí) ou arroz e frango (pequi).\nEspecialmente quando ingeridas com a casca, as frutas também precisam passar pelo processo de higienização descrito para o grupo de legumes e verduras.\nAssim como legumes e verduras, as frutas são alimentos muito saudáveis. São excelentes fontes de fibras, de vitaminas e minerais e de vários compostos que contribuem para a prevenção de muitas doenças."
+        },
+        {
+          "posicao": 4,
+          "trecho_id": "guia_023",
+          "documento": "Guia Alimentar para a População Brasileira, 2ª edição",
+          "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 2. A escolha dos alimentos — Alimentos in natura ou minimamente processados, p. 28",
+          "texto": "Limpeza, remoção de partes não comestíveis, secagem, embalagem, pasteurização, resfriamento, congelamento, moagem e fermentação são exemplos de processos mínimos que transformam alimentos in natura em minimamente processados. Note-se que, como em todo processamento mínimo, não há agregação de sal, açúcar, óleos, gorduras ou outras substâncias ao alimento.\nAlimentos in natura tendem a se deteriorar muito rapidamente e esta é a principal razão para que sejam minimamente processados antes de sua aquisição. Processos mínimos aumentam a duração dos alimentos in natura , preservando-os e tornando-os apropriados para armazenamento. E podem também abreviar as etapas da preparação (limpeza e remoção de partes não comestíveis) ou facilitar a sua digestão ou torná-los mais agradáveis ao paladar (moagem, fermentação).\nEm algumas situações, técnicas de processamento mínimo, como o polimento excessivo de grãos, podem diminuir o conteúdo de nutrientes dos alimentos e, nesses casos, deve-se preferir o alimento menos processado (como a farinha de trigo menos refinada e o arroz integral). Entretanto, na grande maioria das vezes, os benefícios do processamento mínimo superam eventuais desvantagens.\nO quadro a seguir define a categoria de alimentos in natura ou minimamente processados e oferece uma lista detalhada de exemplos. Na sequência, são apresentadas as justificativas que amparam a recomendação deste guia de fazer deles a base da alimentação."
+        },
+        {
+          "posicao": 5,
+          "trecho_id": "guia_069",
+          "documento": "Guia Alimentar para a População Brasileira, 2ª edição",
+          "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 3. Dos alimentos à refeição — Grupo dos cereais, p. 68",
+          "texto": "Este grupo abrange arroz, milho (incluindo grãos e farinha) e trigo (incluindo grãos, farinha, macarrão e pães), além de outros cereais, como a aveia e o centeio."
+        }
+      ],
+      "resposta": [
+        {
+          "texto": "Seu almoço com arroz integral, lentilha e maçã está muito bem equilibrado! Esses alimentos são excelentes fontes de nutrientes e ajudam a manter uma alimentação saudável.",
+          "fontes": [
+            {
+              "trecho_id": "guia_067",
+              "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 3. Dos alimentos à refeição — Grupo dos feijões, p. 66–67",
+              "texto": "Este grupo inclui vários tipos de feijão e outros alimentos do grupo das leguminosas, como ervilhas, lentilhas e grão-de-bico.\nHá muitas variedades de feijão no Brasil: preto, branco, mulatinho, carioca, fradinho, feijão-fava, feijão-de-corda, entre muitos outros. Entre os alimentos que fazem parte do grupo das leguminosas e compartilham propriedades nutricionais e usos culinários com o feijão, os mais consumidos são as ervilhas, as lentilhas e o grão-de-bico. A alternância entre diferentes tipos de feijão e de outras leguminosas amplifica o aporte de nutrientes e, mais importante, traz novos sabores e diversidade para a alimentação.\nA mistura de feijão com arroz é a mais popular no País, mas são várias as preparações apreciadas pelos brasileiros, como tutu à mineira, feijão-\nFeijão carioca\nGrão-de-bico em salada\nFeijão preto\ntropeiro, feijoada, sopa de feijão, acarajé, entre muitas outras. Feijão-branco, feijão-fradinho, ervilhas, lentilhas e grão-de-bico cozidos são consumidos também em saladas.\nO preparo de feijões (e de outras leguminosas) pode ser demorado em face do período prolongado de cozimento. Estratégias que podem abreviar esse tempo incluem lavar os grãos e deixá-los de molho por algumas horas antes do cozimento (neste caso, recomenda-se descartar a água em que o feijão ficou de molho e usar outra para cozinhá-lo). Outra boa alternativa é cozinhá-lo em panela de pressão. Além disso, feijões cozidos em maior quantidade em um único dia podem ser armazenados no congelador para uso em preparações feitas ao longo da semana."
+            },
+            {
+              "trecho_id": "guia_023",
+              "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 2. A escolha dos alimentos — Alimentos in natura ou minimamente processados, p. 28",
+              "texto": "Limpeza, remoção de partes não comestíveis, secagem, embalagem, pasteurização, resfriamento, congelamento, moagem e fermentação são exemplos de processos mínimos que transformam alimentos in natura em minimamente processados. Note-se que, como em todo processamento mínimo, não há agregação de sal, açúcar, óleos, gorduras ou outras substâncias ao alimento.\nAlimentos in natura tendem a se deteriorar muito rapidamente e esta é a principal razão para que sejam minimamente processados antes de sua aquisição. Processos mínimos aumentam a duração dos alimentos in natura , preservando-os e tornando-os apropriados para armazenamento. E podem também abreviar as etapas da preparação (limpeza e remoção de partes não comestíveis) ou facilitar a sua digestão ou torná-los mais agradáveis ao paladar (moagem, fermentação).\nEm algumas situações, técnicas de processamento mínimo, como o polimento excessivo de grãos, podem diminuir o conteúdo de nutrientes dos alimentos e, nesses casos, deve-se preferir o alimento menos processado (como a farinha de trigo menos refinada e o arroz integral). Entretanto, na grande maioria das vezes, os benefícios do processamento mínimo superam eventuais desvantagens.\nO quadro a seguir define a categoria de alimentos in natura ou minimamente processados e oferece uma lista detalhada de exemplos. Na sequência, são apresentadas as justificativas que amparam a recomendação deste guia de fazer deles a base da alimentação."
+            }
+          ]
+        },
+        {
+          "texto": "Continue escolhendo alimentos in natura ou minimamente processados, como o arroz integral e as lentilhas, que são ricos em fibras e nutrientes essenciais.",
+          "fontes": [
+            {
+              "trecho_id": "guia_023",
+              "referencia": "Guia Alimentar para a População Brasileira, 2ª edição (2014), Capítulo 2. A escolha dos alimentos — Alimentos in natura ou minimamente processados, p. 28",
+              "texto": "Limpeza, remoção de partes não comestíveis, secagem, embalagem, pasteurização, resfriamento, congelamento, moagem e fermentação são exemplos de processos mínimos que transformam alimentos in natura em minimamente processados. Note-se que, como em todo processamento mínimo, não há agregação de sal, açúcar, óleos, gorduras ou outras substâncias ao alimento.\nAlimentos in natura tendem a se deteriorar muito rapidamente e esta é a principal razão para que sejam minimamente processados antes de sua aquisição. Processos mínimos aumentam a duração dos alimentos in natura , preservando-os e tornando-os apropriados para armazenamento. E podem também abreviar as etapas da preparação (limpeza e remoção de partes não comestíveis) ou facilitar a sua digestão ou torná-los mais agradáveis ao paladar (moagem, fermentação).\nEm algumas situações, técnicas de processamento mínimo, como o polimento excessivo de grãos, podem diminuir o conteúdo de nutrientes dos alimentos e, nesses casos, deve-se preferir o alimento menos processado (como a farinha de trigo menos refinada e o arroz integral). Entretanto, na grande maioria das vezes, os benefícios do processamento mínimo superam eventuais desvantagens.\nO quadro a seguir define a categoria de alimentos in natura ou minimamente processados e oferece uma lista detalhada de exemplos. Na sequência, são apresentadas as justificativas que amparam a recomendação deste guia de fazer deles a base da alimentação."
+            }
+          ]
+        }
+      ],
+      "orientacao_status": "ok",
+      "uso_llm": {
+        "chamadas": 5,
+        "tokens_entrada": 4460,
+        "tokens_saida": 301,
+        "latencia_s": 42.21926008400624
+      }
+    },
+    {
+      "consulta": "uma fatia de pizza de calabresa",
+      "pipeline": "v5_rag_ampliado",
+      "segundos": 5.8,
+      "itens": [
+        {
+          "nome": "pizza",
+          "quantidade": 1.0,
+          "unidade": "fatia",
+          "consulta": "pizza",
+          "consulta_expandida": "pizza",
+          "recuperacao": {
+            "texto": [],
+            "vetorial": [
+              {
+                "alimento_id": "taco_70",
+                "nome": "Abobrinha, italiana, cozida",
+                "nota": 0.6577
+              },
+              {
+                "alimento_id": "taco_72",
+                "nome": "Abobrinha, italiana, refogada",
+                "nota": 0.6473
+              },
+              {
+                "alimento_id": "taco_71",
+                "nome": "Abobrinha, italiana, crua",
+                "nota": 0.6405
+              },
+              {
+                "alimento_id": "taco_52",
+                "nome": "Pão, trigo, forma, integral",
+                "nota": 0.6368
+              },
+              {
+                "alimento_id": "taco_561",
+                "nome": "Feijão, carioca, cozido",
+                "nota": 0.6348
+              }
+            ],
+            "hibrido": [
+              {
+                "alimento_id": "taco_70",
+                "nome": "Abobrinha, italiana, cozida",
+                "nota": 0.0164
+              },
+              {
+                "alimento_id": "taco_72",
+                "nome": "Abobrinha, italiana, refogada",
+                "nota": 0.0161
+              },
+              {
+                "alimento_id": "taco_71",
+                "nome": "Abobrinha, italiana, crua",
+                "nota": 0.0159
+              },
+              {
+                "alimento_id": "taco_52",
+                "nome": "Pão, trigo, forma, integral",
+                "nota": 0.0156
+              },
+              {
+                "alimento_id": "taco_561",
+                "nome": "Feijão, carioca, cozido",
+                "nota": 0.0154
+              }
+            ]
+          },
+          "escolhido": null,
+          "escolhido_nome": null,
+          "status": "sem_alimento",
+          "calculo": null
+        }
+      ],
+      "totais": {
+        "kcal": null,
+        "proteina_g": null,
+        "lipidios_g": null,
+        "carboidrato_g": null,
+        "fibra_g": null
+      },
+      "consultas_documentos": "",
+      "base_documentos": "postgres:ampliada:hibrido(fts_tokens+granite-embedding:278m)",
+      "trechos_recuperados": [],
+      "resposta": [],
+      "orientacao_status": "sem_grupos",
+      "uso_llm": {
+        "chamadas": 2,
+        "tokens_entrada": 1035,
+        "tokens_saida": 63,
+        "latencia_s": 5.630298624004354
+      }
+    }
+  ]
+}

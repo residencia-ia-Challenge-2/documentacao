@@ -27,6 +27,7 @@ O repositório de código guarda a evolução do projeto em **etapas comparávei
 | --- | --- |
 | Etapas 0 a 6 (fundação, baseline, RAG, banco, orientação, MVP) | Concluídas |
 | Etapa 7 (relatório comparativo) | Pendente |
+| Sprint LLM × RAG e Etapas 8 e 9 (multiagentes, produtos) | Comparação concluída; v8 medido nas parcelas de desenvolvimento e cega; v9 implementado, sem medição. Ver [RAG e multiagentes](ia/rag-multiagentes.md) |
 | LLM utilizada | Qwen 2.5 7B local, via Ollama (ADR-014) |
 | Base de dados (`mira-dados`) | Fases 1 a 3 concluídas: ETL, Data Quality, publicação atômica, Airflow; 597 alimentos e 26.389 produtos |
 | Visão computacional | Fase 2, em outro repositório |
@@ -43,6 +44,7 @@ O repositório de código guarda a evolução do projeto em **etapas comparávei
 - :material-rocket-launch: **[Primeiros passos](getting-started/index.md)** — subir o MVP localmente e entender o repositório.
 - :material-sitemap: **[Arquitetura](architecture/index.md)** — camadas, pipeline v5, etapas e regras fixas.
 - :material-database: **[Dados](dados/index.md)** — arquitetura de dados, fontes, ETL, Data Quality e publicação.
+- :material-robot: **[IA](ia/index.md)** — organização do `ia`, RAG e multiagentes, serviço interno e operação.
 - :material-book-open-variant: **[Guias](guides/index.md)** — contribuir, testar, avaliar e criar etapas.
 - :material-code-json: **[Referência](reference/index.md)** — API, contratos Pydantic, banco e glossário.
 - :material-account-group: **[Sobre](sobre/index.md)** — equipe, fontes e plano de migração da documentação.

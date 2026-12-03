@@ -1,7 +1,7 @@
 # Sistema multiagentes multimodal (proposta)
 
-!!! info "Situação: proposta"
-    Ainda não há implementação nem ADR aceito. Esta página reúne a proposta para discussão da equipe. Os dados que as ferramentas usam já estão no banco publicado pelo `mira-dados` (schema `0002`), o detector de alimentos já existe no [`ModeloVisao`](https://github.com/residencia-ia-Challenge-2/ModeloVisao) (ver [Visão computacional](visao-computacional.md)), e o [`backend`](https://github.com/residencia-ia-Challenge-2/backend) já atende o app Android com texto, foto e código de barras.
+!!! info "Situação: proposta, com o canal de texto já implementado"
+    O canal de **texto** foi implementado no `ia` como `v8_multiagentes` (ADR-037, Etapa 8): grafos LangGraph de identificação, com nova busca para itens recusados, e de orientação, com queda para as regras fixas. O `v9_produtos` acrescenta o Open Food Facts (ADR-038). O estado atual e os resultados estão em [RAG e multiagentes](../ia/rag-multiagentes.md). A foto e as hipóteses continuam como proposta. Esta página reúne a proposta para discussão da equipe. Os dados que as ferramentas usam já estão no banco publicado pelo `mira-dados` (schema `0002`), o detector de alimentos já existe no [`ModeloVisao`](https://github.com/residencia-ia-Challenge-2/ModeloVisao) (ver [Visão computacional](visao-computacional.md)), e o [`backend`](https://github.com/residencia-ia-Challenge-2/backend) já atende o app Android com texto, foto e código de barras.
 
 ## Ideia central
 
@@ -329,7 +329,7 @@ As consultas seguem o [contrato de leitura para RAG e agentes](../dados/rag-agen
 
     - A pipeline cumpre `Pipeline.analisar(texto) -> ResultadoRefeicao` e entra em `MODULOS`: o canal de **texto** é avaliado pelo mesmo `eval/run_eval.py` e vira a **Etapa 8**.
     - O protocolo `Pipeline` só recebe texto, então o canal de **foto** precisa de um avaliador próprio, com o conjunto de fotos.
-    - Agentes usam o `LLMClient` atual (Ollama, Anthropic ou falso); testes sem rede.
+    - Agentes usam o `LLMClient` atual (Ollama ou falso; só modelos locais, ADR-032); testes sem rede.
     - Primeiro em Python puro; depois, se valer a pena, a variante `v6_langgraph`, como foi feito no v2 (manual) e no v3 (framework).
 
 === "ModeloVisao"

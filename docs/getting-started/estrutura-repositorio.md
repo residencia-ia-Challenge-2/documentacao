@@ -6,17 +6,20 @@ O código do Mira fica em dois repositórios: o [`ia`](https://github.com/reside
 
 | Pasta | Conteúdo | Área responsável |
 | --- | --- | --- |
-| `src/mira/dominio/` | Modelos Pydantic e unidades: o "idioma comum" do projeto | Todos (mudança via PR revisado) |
+| `src/mira/dominio/` | Modelos Pydantic, unidades, perfis, produtos e guardrails: o "idioma comum" do projeto | Todos (mudança via PR revisado) |
 | `src/mira/nutricao/` | Cálculo determinístico, testado com valores conhecidos da TACO | Ciência de dados |
-| `src/mira/rag/`, `repositorios/` | Busca (BM25, embeddings, RRF) e leitura da base (local, LangChain, PostgreSQL) | Ciência (busca) + Eng. de dados (banco) |
-| `src/mira/llm/` | Cliente de LLM (Ollama/Anthropic/falso) e prompts versionados | Ciência de dados |
-| `src/mira/pipelines/` | Uma implementação por etapa (`v1_baseline` … `v5_rag_completo`) | Ciência de dados |
-| `src/mira/api/`, `app/` | FastAPI e interface Streamlit | Desenvolvimento |
-| `eval/` | Conjunto anotado (`queries.jsonl`), avaliador comum (`run_eval.py`), juiz da orientação, resultados em JSON | Ciência de dados |
-| `tests/` | Testes sem rede, com LLM falsa | Todos; CI/CD executa |
-| `docker-compose.yml`, `.github/` | PostgreSQL + pgvector; pipeline de CI e deploy (**a criar**) | CI/CD |
-| `docs/` | `DESENVOLVIMENTO.md` (diário, ADRs, métricas), revisões e entrega | Quem fecha a etapa |
-| `data/`, `src/mira/dados/` | **Legado:** cópia do ETL antigo e dos Parquets, usada para conferir o `base_sha256`. O ETL passou para o `mira-dados` | Eng. de dados |
+| `src/mira/busca/` | Busca (texto, embeddings, BM25, RRF) e `repositorios/` (PostgreSQL, produtos; local e LangChain das Etapas 2 e 3) | Ciência (busca) + Eng. de dados (banco) |
+| `src/mira/llm/` | Cliente de LLM (Ollama e falso) e prompts versionados | Ciência de dados |
+| `src/mira/agentes/` | Grafos LangGraph de identificação, orientação e produtos | Ciência de dados |
+| `src/mira/pipelines/` | Registro, `comum/`, `produto/` (T5, T2, v8, v9) e `etapas/` (v1 … v5) | Ciência de dados |
+| `src/mira/service/` | Serviço interno `/interno/*` e o contrato com o backend | Ciência de dados + Desenvolvimento |
+| `eval/` | Gabaritos (`queries*.jsonl`), avaliador comum (`run_eval.py`), juiz da orientação, resultados em JSON | Ciência de dados |
+| `tests/` | `unidade/`, `produto/`, `servico/`, `etapas/`, `integracao/`; sem rede, com LLM falsa | Todos; CI/CD executa |
+| `Dockerfile`, `scripts/` | Imagem do serviço; `sincronizar_base.sh`, `subir_ambiente.sh`, `medir.sh` | CI/CD + Ciência de dados |
+| `docs/` | Registros internos: `DESENVOLVIMENTO.md` (diário, ADRs, métricas), revisões, retrato do contrato | Quem fecha a etapa |
+| `data/` | Cópia da base publicada pelo `mira-dados` (fora do Git) e `FONTES.md`. O ETL saiu do `ia` (ADR-044) | Eng. de dados |
+
+A organização em camadas está em [Visão geral do `ia`](../ia/index.md).
 
 ## Repositório `data` (`mira-dados`)
 
@@ -44,7 +47,7 @@ flowchart LR
     cur["data/curadoria/<br/>decisões humanas"] --> proc
     proc --> dq{"Data Quality Gate"}
     dq -->|"make db-publish"| pg[("PostgreSQL + pgvector<br/>schema mira")]
-    pg -->|só leitura| ia["ia<br/>repositorios/postgres"]
+    pg -->|só leitura| ia["ia<br/>busca/repositorios/postgres"]
 ```
 
 A curadoria entra no estágio Gold (`base_nutricional`, `grupos_guia`, `catalogo`, `regras_oficiais`). Ver [Dados e DVC](../guides/dados-dvc.md).

@@ -28,6 +28,10 @@ ampliada                  → cab36_0003, cab38_0105, cab36_0001, guia_069
 
 ## O que ainda acopla o `ia` ao disco
 
+!!! success "Atualização de 2026-12-03 (ADR-044 do `ia`)"
+    O `ia` não tem mais ETL nem DVC. `scripts/sincronizar_base.sh` copia do `mira-dados` os 6 Parquets e o catálogo de documentos e confere o hash com o `base_sha256` do banco. Na base `0002`, o hash bate (`fe31cd63e243…`), então o aviso de Parquets desatualizados abaixo está resolvido. Os testes de integração do `ia` passaram para `tests/etapas/` e `tests/integracao/`. O passo definitivo continua o mesmo: ler tudo do PostgreSQL.
+
+
 Hoje o `ia` confere o `base_sha256` lendo `data/processed/*.parquet` **do próprio disco**, e a API carrega a base do disco. Para separar de vez os repositórios:
 
 - **Transição:** `dvc pull` no `ia`, apontando para o mesmo remote S3 do `mira-dados`.

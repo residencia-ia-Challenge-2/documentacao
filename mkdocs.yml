@@ -117,6 +117,13 @@ nav:
       - Contrato para RAG e agentes: dados/rag-agentes.md
       - Decisões de engenharia: dados/decisoes.md
       - Roadmap e status: dados/roadmap.md
+  - IA:
+      - ia/index.md
+      - RAG e multiagentes: ia/rag-multiagentes.md
+      - Serviço interno e contrato: ia/servico.md
+      - Operação: ia/operacao.md
+      - Relatório LLM × RAG: ia/relatorio-llm-x-rag.md
+      - Integração com o mira-dados (histórico): ia/andamento-integracao.md
   - Guias:
       - guides/index.md
       - Como contribuir: guides/contribuir.md
@@ -137,3 +144,7 @@ nav:
       - Fontes e histórico: sobre/fontes.md
       - Plano de migração: sobre/plano-migracao.md
       - Blueprint de dados (histórico): sobre/blueprint-dados.md
+      - Engenharia de dados do ia (histórico): sobre/engenharia-dados-ia.md
+      - Entrega da sprint (histórico): sobre/entrega-sprint.md
+      - Demonstração da entrega (histórico): sobre/demonstracao-entrega.md
+      - Plano paralelo multimodal (histórico): sobre/plano-multimodal.md
