@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="940" viewBox="0 0 1200 940">
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; fill: #475569; }
+      .layer-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+      .card-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 700; }
+      .card-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; }
+      .badge { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10.5px; font-weight: 600; }
+      .edge-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 600; fill: #334155; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b45309"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="940" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <text x="40" y="42" class="title">Arquitetura de Alto Nível — Mira (FoodScan)</text>
+  <text x="40" y="64" class="subtitle">Regra central: cada camada acessa apenas a inferior por contrato. A LLM entende e escolhe; números vêm da base (gramas × TACO/IBGE).</text>
+
+  <!-- Layer 1: Clientes -->
+  <rect x="36" y="84" width="1128" height="116" rx="14" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5"/>
+  <text x="54" y="106" class="layer-label" fill="#0369a1">1. Clientes (Apresentação)</text>
+
+  <!-- App Android -->
+  <rect x="56" y="118" width="520" height="68" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="74" y="142" class="card-title" fill="#0c4a6e">App Android (Flutter)</text>
+  <rect x="444" y="127" width="116" height="20" rx="10" fill="#e0f2fe"/>
+  <text x="502" y="141" class="badge" fill="#0369a1" text-anchor="middle">app-celular</text>
+  <text x="74" y="161" class="card-sub" fill="#334155">Texto livre · Foto (≤ 3 MB) · EAN local (mobile_scanner) · PDF A4</text>
+  <text x="74" y="177" class="mono" fill="#64748b">Só fala HTTPS /v1/* · Token em flutter_secure_storage</text>
+
+  <!-- Demo Web Streamlit -->
+  <rect x="624" y="118" width="520" height="68" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="642" y="142" class="card-title" fill="#0c4a6e">Interface Web de Demonstração (Streamlit)</text>
+  <rect x="974" y="127" width="154" height="20" rx="10" fill="#e0f2fe"/>
+  <text x="1051" y="141" class="badge" fill="#0369a1" text-anchor="middle">backend/app/streamlit</text>
+  <text x="642" y="161" class="card-sub" fill="#334155">Comparação ao vivo de pipelines (v1_baseline a v5_rag_completo)</text>
+  <text x="642" y="177" class="mono" fill="#64748b">Edição interativa de gramas → POST /v1/recalcular</text>
+
+  <!-- Layer 2: Borda -->
+  <rect x="36" y="220" width="540" height="92" rx="14" fill="#faf5ff" stroke="#e9d5ff" stroke-width="1.5"/>
+  <text x="54" y="242" class="layer-label" fill="#7e22ce">2. Borda HTTPS (Produção)</text>
+  <rect x="56" y="252" width="236" height="48" rx="8" fill="#ffffff" stroke="#9333ea" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="70" y="273" class="card-title" fill="#581c87" style="font-size:14px">Tailscale Funnel</text>
+  <text x="70" y="290" class="mono" fill="#6b21a8">HTTPS público .ts.net → :18086</text>
+
+  <rect x="316" y="252" width="244" height="48" rx="8" fill="#ffffff" stroke="#9333ea" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="330" y="273" class="card-title" fill="#581c87" style="font-size:14px">Caddy 2.10.2 (entrada)</text>
+  <text x="330" y="290" class="mono" fill="#6b21a8">Só /v1/* · 5 MB · /docs → 404</text>
+
+  <!-- Layer 3: API Pública (Backend) -->
+  <rect x="604" y="220" width="560" height="122" rx="14" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+  <text x="622" y="242" class="layer-label" fill="#b45309">3. Orquestração Pública &amp; Cálculo Autoritativo</text>
+  <rect x="624" y="252" width="520" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+  <text x="642" y="275" class="card-title" fill="#78350f">API Pública — backend (FastAPI :8000)</text>
+  <rect x="1032" y="260" width="96" height="20" rx="10" fill="#fef3c7"/>
+  <text x="1080" y="274" class="badge" fill="#b45309" text-anchor="middle">repositório backend</text>
+  <text x="642" y="295" class="mono" fill="#92400e">/v1/analisar-refeicao · /v1/orientar · /v1/recalcular · /v1/identificar-foto · /v1/produtos</text>
+  <text x="642" y="314" class="card-sub" fill="#334155">Argon2id + LGPD · Guardrails entrada (&lt; 1 ms) · Cálculo Decimal (TACO/IBGE) · Valida SHA-256</text>
+
+  <!-- Arrows Top to Backend -->
+  <line x1="316" y1="186" x2="200" y2="250" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="176" y="203" width="96" height="16" rx="4" fill="#f8fafc"/>
+  <text x="224" y="215" class="edge-label" text-anchor="middle">HTTPS /v1/*</text>
+
+  <line x1="292" y1="276" x2="314" y2="276" stroke="#7e22ce" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="560" y1="276" x2="622" y2="276" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <line x1="884" y1="186" x2="884" y2="250" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="836" y="203" width="96" height="16" rx="4" fill="#f8fafc"/>
+  <text x="884" y="215" class="edge-label" text-anchor="middle">HTTP /v1/*</text>
+
+  <!-- Layer 4: Serviços Internos (IA + Visão) -->
+  <!-- Left: IA -->
+  <rect x="36" y="366" width="760" height="328" rx="14" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+  <text x="54" y="388" class="layer-label" fill="#15803d">4A. Serviço Interno de IA &amp; RAG — repositório ia (:8001)</text>
+
+  <!-- ia/service -->
+  <rect x="56" y="400" width="720" height="54" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="74" y="422" class="card-title" fill="#14532d">API Interna FastAPI (src/mira/service/)</text>
+  <rect x="650" y="408" width="110" height="20" rx="10" fill="#dcfce7"/>
+  <text x="705" y="422" class="badge" fill="#15803d" text-anchor="middle">Contrato v1.0</text>
+  <text x="74" y="441" class="mono" fill="#166534">/interno/identificar · /interno/orientar · /interno/metadados · /interno/produto/{gtin} · pool MIRA_INSTANCIAS</text>
+
+  <!-- Pipelines + Agentes -->
+  <rect x="56" y="472" width="440" height="68" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="74" y="495" class="card-title" fill="#14532d">Pipelines (src/mira/pipelines/)</text>
+  <text x="74" y="514" class="card-sub" fill="#334155">Produto: T5 (rag_llm_confirma) · T2 · v8_multiagentes · v9_produtos</text>
+  <text x="74" y="530" class="mono" fill="#64748b">Etapas comparáveis: p0_gabarito, v1_baseline ... v5_rag_completo</text>
+
+  <rect x="516" y="472" width="260" height="68" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="534" y="495" class="card-title" fill="#14532d">Agentes (src/mira/agentes/)</text>
+  <text x="534" y="514" class="card-sub" fill="#334155">Grafos LangGraph (StateGraph)</text>
+  <text x="534" y="530" class="mono" fill="#64748b">identificacao.py · orientacao.py</text>
+
+  <!-- Lower ia modules -->
+  <rect x="56" y="558" width="230" height="62" rx="10" fill="#ffffff" stroke="#22c55e" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="70" y="580" class="card-title" fill="#14532d" style="font-size:14px">LLM (src/mira/llm/)</text>
+  <text x="70" y="597" class="card-sub" fill="#334155">Cliente Ollama + prompts</text>
+  <text x="70" y="612" class="mono" fill="#64748b">(falso em testes offline)</text>
+
+  <rect x="302" y="558" width="246" height="62" rx="10" fill="#ffffff" stroke="#22c55e" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="316" y="580" class="card-title" fill="#14532d" style="font-size:14px">Busca (src/mira/busca/)</text>
+  <text x="316" y="597" class="card-sub" fill="#334155">Texto + Vetores + RRF + pg_trgm</text>
+  <text x="316" y="612" class="mono" fill="#64748b">repositorios/postgres (só leitura)</text>
+
+  <rect x="564" y="558" width="212" height="62" rx="10" fill="#ffffff" stroke="#22c55e" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="578" y="580" class="card-title" fill="#14532d" style="font-size:14px">Nutrição (nutricao/)</text>
+  <text x="578" y="597" class="card-sub" fill="#334155">gramas × TACO</text>
+  <text x="578" y="612" class="mono" fill="#64748b">(usado na avaliação eval/)</text>
+
+  <!-- Domain foundation inside IA -->
+  <rect x="56" y="634" width="720" height="46" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/>
+  <text x="74" y="655" class="card-title" fill="#14532d" style="font-size:14px">Domínio (src/mira/dominio/)</text>
+  <text x="275" y="655" class="card-sub" fill="#166534">Modelos Pydantic · perfis · produtos · unidades · guardrails de saída (&lt; 1 ms) · zero I/O</text>
+  <text x="74" y="671" class="mono" fill="#15803d">Idioma comum do projeto — validado em toda saída de LLM</text>
+
+  <!-- Internal arrows in IA -->
+  <line x1="276" y1="454" x2="276" y2="470" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <line x1="496" y1="506" x2="514" y2="506" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <line x1="171" y1="540" x2="171" y2="556" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arrow-teal)"/>
+  <line x1="425" y1="540" x2="425" y2="556" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arrow-teal)"/>
+  <line x1="650" y1="540" x2="650" y2="556" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arrow-teal)"/>
+
+  <!-- Right: Visão + Contas + OFF -->
+  <rect x="816" y="366" width="348" height="148" rx="14" fill="#fdf2f8" stroke="#fbcfe8" stroke-width="1.5"/>
+  <text x="834" y="388" class="layer-label" fill="#be185d">4B. Visão Computacional (Fase 2)</text>
+  <rect x="836" y="400" width="308" height="98" rx="10" fill="#ffffff" stroke="#db2777" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="852" y="424" class="card-title" fill="#831843">ModeloVisao (:8002 / :18084)</text>
+  <text x="852" y="443" class="card-sub" fill="#334155">FastAPI + PyTorch CPU + YOLOv8s-seg</text>
+  <text x="852" y="460" class="mono" fill="#9d174d">POST /identificar (Base64 ≤ 3 MiB)</text>
+  <text x="852" y="477" class="card-sub" fill="#475569">12 categorias · conf 0.40 · sem gramas</text>
+  <text x="852" y="491" class="mono" fill="#9d174d">Sugestões → usuário confirma</text>
+
+  <!-- Open Food Facts & Contas -->
+  <rect x="816" y="532" width="348" height="162" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="834" y="554" class="layer-label" fill="#334155">Persistência Auth &amp; API Externa</text>
+
+  <rect x="836" y="566" width="308" height="54" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="852" y="587" class="card-title" fill="#0f172a" style="font-size:14px">PostgreSQL 17 — contas (isolado)</text>
+  <text x="852" y="605" class="mono" fill="#475569">Usuários, sessões 90d, questionário, rate limit</text>
+
+  <rect x="836" y="630" width="308" height="52" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="852" y="651" class="card-title" fill="#0f172a" style="font-size:14px">Open Food Facts (API ao vivo)</text>
+  <text x="852" y="668" class="mono" fill="#475569">GET EAN/GTIN · cache 1 h · ODbL 1.0</text>
+
+  <!-- Backend to IA, Visao, Contas, OFF -->
+  <path d="M 680 330 L 680 350 L 416 350 L 416 398" fill="none" stroke="#b45309" stroke-width="1.7" marker-end="url(#arrow-amber)"/>
+  <rect x="466" y="341" width="136" height="16" rx="4" fill="#f8fafc"/>
+  <text x="534" y="353" class="edge-label" text-anchor="middle">HTTP /interno/*</text>
+
+  <line x1="990" y1="330" x2="990" y2="398" stroke="#db2777" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <rect x="932" y="346" width="116" height="16" rx="4" fill="#f8fafc"/>
+  <text x="990" y="358" class="edge-label" text-anchor="middle">/identificar (foto)</text>
+
+  <path d="M 1144 292 L 1178 292 L 1178 593 L 1146 593" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 1178 593 L 1178 656 L 1146 656" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <!-- Layer 5: Dados, Ollama e Engenharia de Dados -->
+  <rect x="36" y="716" width="1128" height="196" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="54" y="738" class="layer-label" fill="#334155">5. Motores de Inferência, Serving Vetorial &amp; Engenharia de Dados (repositório data / mira-dados)</text>
+
+  <!-- Ollama -->
+  <rect x="56" y="752" width="248" height="142" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="72" y="776" class="card-title" fill="#0f172a">Ollama (Host :11434)</text>
+  <text x="72" y="796" class="mono" fill="#0f766e">qwen2.5:7b (temp = 0)</text>
+  <text x="72" y="812" class="card-sub" fill="#475569">Extração, escolha e orientação</text>
+  <text x="72" y="836" class="mono" fill="#0f766e">granite-embedding:278m</text>
+  <text x="72" y="852" class="card-sub" fill="#475569">768 dims · janela 512 tokens</text>
+  <text x="72" y="878" class="mono" fill="#64748b">host.docker.internal:11434</text>
+
+  <!-- PostgreSQL RAG -->
+  <rect x="336" y="752" width="388" height="142" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="354" y="776" class="card-title" fill="#0f172a">PostgreSQL 17 + pgvector — rag (schema mira)</text>
+  <rect x="614" y="760" width="96" height="20" rx="10" fill="#e2e8f0"/>
+  <text x="662" y="774" class="badge" fill="#334155" text-anchor="middle">Alembic 0002</text>
+  <text x="354" y="798" class="card-sub" fill="#334155">• 597 alimentos (TACO) · 1.580 medidas (IBGE) · 237 sinônimos</text>
+  <text x="354" y="816" class="card-sub" fill="#334155">• 2.424 trechos ≤ 512 tok (Guia + 18 docs MS) · 15 regras oficiais</text>
+  <text x="354" y="834" class="card-sub" fill="#334155">• 26.389 produtos_ean (OFF Brasil) · tabela metadados (SHA-256)</text>
+  <text x="354" y="856" class="mono" fill="#0f766e">Índices: GIN (full-text) + HNSW (vector) + pg_trgm (trigramas)</text>
+  <text x="354" y="876" class="mono" fill="#64748b">Leitura exclusiva pelo ia (:5433 local / volume Docker prod)</text>
+
+  <!-- mira-dados ETL -->
+  <rect x="756" y="752" width="388" height="142" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="774" y="776" class="card-title" fill="#0f172a">Pipeline Medalhão — mira-dados</text>
+  <rect x="1032" y="760" width="98" height="20" rx="10" fill="#e2e8f0"/>
+  <text x="1081" y="774" class="badge" fill="#334155" text-anchor="middle">repositório data</text>
+  <text x="774" y="798" class="card-sub" fill="#334155">Bronze (DVC + SeaweedFS/S3) → Silver → Gold + Curadoria</text>
+  <text x="774" y="816" class="card-sub" fill="#334155">Data Quality Gate: 35 regras bloqueantes + 7 alertas (Pandera)</text>
+  <text x="774" y="834" class="card-sub" fill="#334155">Orquestração: Apache Airflow 3.3.2 (DAG 17 tasks)</text>
+  <text x="774" y="856" class="mono" fill="#0f766e">Publicação atômica: staging → smoke test → swap (rollback)</text>
+  <text x="774" y="876" class="mono" fill="#64748b">Gera Parquets sincronizados com ia e backend (base_sha256)</text>
+
+  <!-- Connections to Layer 5 -->
+  <line x1="171" y1="620" x2="171" y2="750" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+  <line x1="425" y1="620" x2="425" y2="750" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+  <line x1="756" y1="823" x2="726" y2="823" stroke="#334155" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <path d="M 950 752 L 950 704 L 796 704 L 796 332" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <rect x="812" y="695" width="132" height="16" rx="4" fill="#f8fafc"/>
+  <text x="878" y="707" class="edge-label" text-anchor="middle">Parquets + SHA-256</text>
+
+</svg>
