@@ -5,60 +5,25 @@ Esta página acompanha a **jornada completa do usuário no Mira**, desde o prime
 ## 1. Visão geral da jornada ponta a ponta
 
 ```mermaid
-sequenceDiagram
-    autonumber
-    actor U as Usuário
-    participant APP as App Flutter (Mira)
-    participant API as Backend (Caddy + FastAPI)
-    participant VIS as ModeloVisao (YOLOv8s-seg)
-    participant IA as Serviço IA (Qwen + pgvector)
-    participant PROD as Open Food Facts
+flowchart TD
+    A(["1. Abrir o app Mira"]) --> B["Entrar na conta e preencher<br/>objetivos e restrições"]
+    B --> C{"Como registrar?"}
 
-    U->>APP: Abre app, aceita termos LGPD e preenche questionário
-    APP->>API: POST /v1/auth/register + login
-    API-->>APP: Token Bearer (90 dias) + código de recuperação (4 dígitos)
+    C -->|"Texto livre"| T["Escrever o que comeu<br/>(alimentos e quantidades)"]
+    C -->|"Foto do prato"| F["Tirar ou escolher foto"]
+    F --> F2["Sistema sugere os alimentos<br/>e a pessoa confirma preparo e porção"]
+    C -->|"Embalagem"| P["Ler ou digitar código de barras"]
 
-    opt Canal alternativo — Foto do prato
-        U->>APP: Tira foto ou escolhe da galeria (até 3 MB)
-        APP->>API: POST /v1/identificar-foto (Base64)
-        API->>VIS: POST /identificar
-        VIS-->>API: Sugestões de categorias (ex.: arroz, carne, folhas)
-        API-->>APP: Sugestões para revisão obrigatória
-        U->>APP: Confere sugestões, especifica preparo e quantidades
-    end
+    T --> I["Sistema identifica os alimentos<br/>e calcula calorias e nutrientes"]
+    F2 --> I
+    P --> P2["Informar quanto consumiu<br/>e ver nutrientes do produto"]
 
-    U->>APP: Informa texto da refeição e toca em Analisar
-    APP->>API: POST /v1/analisar-refeicao (orientar: false)
-    Note over API: Guardrails de entrada (< 1 ms, regex)
-    API->>IA: POST /interno/identificar
-    Note over IA: Extração (Qwen) → Busca híbrida (pgvector + BM25) → Escolha (Qwen)
-    IA-->>API: Itens + candidatos + alimento_id + versao_base (SHA-256)
-    Note over API: Conversão IBGE → gramas × TACO/100 g (determinístico)
-    API-->>APP: Totais, itens com status e orientacao_disponivel: true
+    I --> R["Ver resultado nutricional<br/>(calorias, proteínas, carboidratos, gorduras e fibras)"]
+    R --> O["Receber orientação personalizada<br/>com fontes do Guia Alimentar"]
 
-    APP->>API: POST /v1/orientar (automático após exibir números)
-    API->>IA: POST /interno/orientar (+ perfil_usuario do questionário)
-    Note over IA: Busca Guia/MS → Gera ≤ 2 frases → Guardrails de saída
-    Note over API: Valida que itens e totais não foram alterados
-    API-->>APP: Orientação qualitativa + trechos e referências
-
-    opt Ajuste pós-análise ou exportação
-        U->>APP: Ajusta gramas ou pesquisa outro preparo
-        APP->>API: GET /v1/alimentos + POST /v1/recalcular
-        API-->>APP: Totais recalculados (orientação anterior é removida)
-        U->>APP: Toca em Salvar relatório em PDF
-    end
-
-    opt Canal alternativo — Código de barras
-        U->>APP: Lê EAN/GTIN na câmera ou digita código
-        APP->>API: GET /v1/produtos/{codigo}
-        API->>PROD: Consulta produto (ODbL)
-        PROD-->>API: Dados por 100 g / 100 ml, porção e embalagem
-        API-->>APP: Produto + unidades disponíveis
-        U->>APP: Informa quantidade consumida
-        APP->>API: POST /v1/produtos/calcular
-        API-->>APP: Nutrientes calculados em Decimal
-    end
+    O --> AJ["Opcional: ajustar gramas/preparo<br/>ou salvar relatório em PDF"]
+    P2 --> FIM(["Consulta concluída"])
+    AJ --> FIM
 ```
 
 ---
