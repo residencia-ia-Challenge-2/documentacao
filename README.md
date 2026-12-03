@@ -20,8 +20,8 @@ docs/
   produto/            Contexto, personas, requisitos, riscos e métricas
   getting-started/    Ambiente local, variáveis de ambiente, estrutura do repositório
   architecture/       Camadas, pipeline v5, etapas, regras fixas/ADRs, visão computacional
-  dados/              Arquitetura de dados, fontes, ETL, Data Quality, publicação e infra
   aplicacao/          Stack tecnológica, execução, implantação e jornada do usuário
+  dados/              Arquitetura de dados, fontes, ETL, Data Quality, publicação e infra
   guides/             Contribuir, testes, DVC, avaliação, nova etapa, deploy
   reference/          API, contratos Pydantic, banco de dados, glossário
   sobre/              Equipe, fontes e histórico, plano de migração
