@@ -43,6 +43,7 @@ O repositório de código guarda a evolução do projeto em **etapas comparávei
 - :material-rocket-launch: **[Primeiros passos](getting-started/index.md)** — subir o MVP localmente e entender o repositório.
 - :material-sitemap: **[Arquitetura](architecture/index.md)** — camadas, pipeline v5, etapas e regras fixas.
 - :material-database: **[Dados](dados/index.md)** — arquitetura de dados, fontes, ETL, Data Quality e publicação.
+- :material-cellphone-link: **[Aplicação](aplicacao/index.md)** — stack tecnológica, execução, implantação e demonstração completa da jornada do usuário.
 - :material-book-open-variant: **[Guias](guides/index.md)** — contribuir, testar, avaliar e criar etapas.
 - :material-code-json: **[Referência](reference/index.md)** — API, contratos Pydantic, banco e glossário.
 - :material-account-group: **[Sobre](sobre/index.md)** — equipe, fontes e plano de migração da documentação.
