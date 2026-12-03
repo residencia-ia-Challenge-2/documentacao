@@ -43,6 +43,7 @@ O repositório de código guarda a evolução do projeto em **etapas comparávei
 - :material-target: **[Produto](produto/index.md)** — problema, personas, [escopo](produto/escopo.md), requisitos, riscos e métricas.
 - :material-rocket-launch: **[Primeiros passos](getting-started/index.md)** — subir o MVP localmente e entender o repositório.
 - :material-sitemap: **[Arquitetura](architecture/index.md)** — camadas, pipeline v5, etapas e regras fixas.
+- :material-cellphone-link: **[Aplicação](aplicacao/index.md)** — stack tecnológica, execução, implantação e demonstração completa da jornada do usuário.
 - :material-database: **[Dados](dados/index.md)** — arquitetura de dados, fontes, ETL, Data Quality e publicação.
 - :material-robot: **[IA](ia/index.md)** — organização do `ia`, RAG e multiagentes, serviço interno e operação.
 - :material-book-open-variant: **[Guias](guides/index.md)** — contribuir, testar, avaliar e criar etapas.

@@ -102,6 +102,11 @@ nav:
       - Regras fixas e ADRs: architecture/decisoes.md
       - Visão computacional: architecture/visao-computacional.md
       - Sistema multiagentes (proposta): architecture/multiagentes.md
+  - Aplicação:
+      - aplicacao/index.md
+      - Stack tecnológica: aplicacao/stack.md
+      - Execução e implantação: aplicacao/execucao-implantacao.md
+      - Demonstração e jornada do usuário: aplicacao/demonstracao.md
   - Dados:
       - dados/index.md
       - Fontes de dados: dados/fontes.md
