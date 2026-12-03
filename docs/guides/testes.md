@@ -1,10 +1,10 @@
 # Rodar testes e lint
 
 ```bash
-ruff check . && pytest
+ruff check src tests eval && pytest
 ```
 
-- A suíte tem **94 testes** (na data da Estrutura do Mira, 10/11/2026).
+- No `ia`, a suíte tem **239 testes** (2026-12-03), em `tests/unidade/`, `produto/`, `servico/`, `etapas/` e `integracao/`. Sem banco, os 13 testes de banco são pulados; com `DATABASE_URL` apontando para o banco descartável `mira_dados_teste`, todos rodam. Ver [Operação do `ia`](../ia/operacao.md#testes).
 - Os testes rodam **sem rede** e com **LLM falsa** — não é preciso ter o Ollama nem o PostgreSQL ativos.
 - O cálculo nutricional (`nutricao/`) é testado com valores conhecidos da TACO.
 

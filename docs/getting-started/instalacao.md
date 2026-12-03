@@ -7,7 +7,7 @@
 | Python | API, pipelines, ETL, testes | TODO |
 | Docker e Docker Compose | PostgreSQL + pgvector | TODO |
 | Ollama | Executar a LLM local (Qwen 2.5 7B) | TODO |
-| DVC | Versionamento e reprodução dos dados | TODO |
+| DVC | Versionamento e reprodução dos dados (só no `mira-dados`) | TODO |
 | Git | Fluxo de contribuição | — |
 
 !!! warning "TODO"
@@ -18,7 +18,7 @@
 ```bash
 git clone git@github.com:residencia-ia-Challenge-2/ia.git
 git clone git@github.com:residencia-ia-Challenge-2/data.git   # mira-dados: base de dados
-# TODO: comando de instalação das dependências do ia
+cd ia && python3 -m venv .venv && source .venv/bin/activate && pip install -e ".[dev,etapas]"
 ```
 
 Os dados vêm do `mira-dados`: o remote do DVC (`s3://mira-dados/dvc`) já existe, e sem acesso a ele `python -m mira_dados.ingerir` baixa as fontes das URLs originais e confere o SHA-256. Ver [Dados e DVC](../guides/dados-dvc.md#regenerar-os-dados).
@@ -51,32 +51,28 @@ DATABASE_URL=postgresql://mira:mira@localhost:5433/mira_dados
 
 O `mira-dados` usa a porta 5433 para conviver com o `mira-postgres` do `ia` (5432).
 
-??? note "Caminho legado (só o `ia`)"
-    O `ia` ainda tem o carregador antigo (`docker compose up -d` e `python -m mira.repositorios.postgres carregar`). Use-o só para reproduzir etapas antigas; a base oficial é a do `mira-dados`.
+Depois, copie para o `ia` a mesma versão da base e confira o hash com o banco:
 
-## 4. Subir a API e a interface
+```bash
+# no repositório ia
+scripts/sincronizar_base.sh
+```
 
-=== "API (FastAPI)"
+O `ia` não tem mais ETL, DVC nem banco próprio (ADR-044). Para refazer as etapas antigas como foram medidas, use a tag `etapa-N` do `ia`.
 
-    ```bash
-    uvicorn mira.api.app:app --port 8000
-    ```
+## 4. Subir o serviço de IA
 
-=== "Interface (Streamlit)"
+```bash
+# no repositório ia: sobe e confere Docker, banco, Ollama e base; inicia o serviço na porta 8001
+scripts/subir_ambiente.sh --servico
+```
 
-    ```bash
-    streamlit run app/streamlit_app.py
-    ```
-
-A interface só conversa com a API via HTTP — não contém regra de negócio.
-
-!!! warning "`docker-compose.yml` marcado como \"a criar\""
-    A Estrutura do Mira lista `docker-compose.yml` como **a criar**, mas o roteiro de execução local já usa `docker compose up -d`. Confirmar se o arquivo já existe no repositório.
+A API pública (`/v1/*`) e a demonstração em Streamlit ficam no repositório `backend`, que chama o serviço interno do `ia`. Ver [Serviço interno e contrato](../ia/servico.md).
 
 ## 5. Verificar a instalação
 
 ```bash
-ruff check . && pytest
+ruff check src tests eval && pytest
 ```
 
 Os testes rodam **sem rede** e com **LLM falsa**. Ver [Rodar testes e lint](../guides/testes.md).
