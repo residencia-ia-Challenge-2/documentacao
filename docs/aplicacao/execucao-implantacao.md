@@ -13,7 +13,33 @@ Este guia reúne os passos para subir a aplicação Mira em **desenvolvimento lo
 | **DVC e Git** | Reprodução da base processada em `ia` / `data` | DVC `3.50+` |
 | **Tailscale** *(produção)* | Exposição HTTPS com DNS estável via Funnel | Apenas para publicação pública sem IP fixo |
 
-## 2. Execução local (serviços separados)
+## 2. Demonstração ponta a ponta em um comando (recomendado)
+
+O `backend` traz um Compose próprio da demonstração (`compose.demo.yaml`) que sobe **contas, banco vetorial, IA (`v8_multiagentes`), visão e API** a partir do código dos repositórios irmãos, sem depender de containers, volumes ou Tailscale já existentes (ADR-046 no `ia`). Só o Ollama fica no host.
+
+```text
+pasta-da-equipe/
+├── backend/        # este Compose e scripts/demo.sh
+├── ia/             # com .venv
+├── data/           # mira-dados, com .venv e a Gold gerada (make ingest data)
+└── ModeloVisao/    # pesos do YOLOv8s-seg
+```
+
+```bash
+cd backend
+scripts/demo.sh preparar   # cria .env.demo (senhas aleatórias), publica a base no rag e copia os Parquets para o ia
+scripts/demo.sh subir      # constrói e sobe tudo; confere saúde, prontidão e hash da base; mostra a URL do app
+python scripts/smoke_e2e.py   # jornada completa pela API, com o request_id de cada passo
+scripts/demo.sh logs       # logs JSON de backend, ia e visão
+scripts/demo.sh parar      # para tudo, preservando volumes
+```
+
+O app aponta para a URL mostrada no fim do `subir` (`http://10.0.2.2:8000` no emulador ou o IP da máquina na Wi-Fi): `flutter run --debug --dart-define=API_BASE_URL=<url>`.
+
+!!! tip "Máquina sem GPU"
+    Com o LLM em CPU, uma refeição leva de 1 a 2 minutos no `v8_multiagentes`. Aumente `MIRA_IA_TIMEOUT_S` e `MIRA_ESPERA_S` no `.env.demo` se aparecer `504 ia_tempo_esgotado`. O app espera até 180 s.
+
+## 3. Execução local (serviços separados)
 
 Os repositórios `app-celular`, `backend`, `ia` e `ModeloVisao` devem ser preparados na ordem abaixo para que a base processada (`data/processed/`), o banco vetorial e os serviços HTTP estejam sincronizados.
 
@@ -29,22 +55,18 @@ curl http://127.0.0.1:11434/api/tags
 
 ### Passo 2 — Preparar e iniciar o serviço de IA (`ia`, porta `8001`)
 
-Na raiz do repositório `ia`:
+A base vem do `mira-dados` (ADR-044 no `ia`): o ETL e a publicação no PostgreSQL ficam lá, e o `ia` só copia os Parquets publicados e confere o hash contra o banco.
 
 ```bash
+# no data (mira-dados), com o PostgreSQL + pgvector no ar
+make ingest data
+python -m mira_dados.publicar_postgres --fase all --url "$DATABASE_URL"
+
+# no ia
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-bash scripts/baixar_fontes.sh
-dvc repro
 cp .env.example .env
-```
-
-Suba o PostgreSQL com `pgvector`, carregue os dados processados + embeddings e inicie o serviço interno:
-
-```bash
-docker compose up -d
-python -m mira.repositorios.postgres carregar
-python -m mira.repositorios.postgres status
+MIRA_DADOS_DIR=../data scripts/sincronizar_base.sh   # copia os Parquets e confere o hash com o banco
 .venv/bin/uvicorn mira.service.app:app --port 8001
 ```
 
@@ -137,7 +159,7 @@ curl -s http://127.0.0.1:8000/v1/prontidao
     !!! note "Autenticação na demo Streamlit"
         Quando a API pública exige autenticação (`require_auth=True`, padrão de produção), use o Streamlit em ambiente de demonstração com `require_auth=False` em instância local controlada ou com as rotas públicas/pipelines configurados para avaliação.
 
-## 3. Variáveis de ambiente principais
+## 4. Variáveis de ambiente principais
 
 | Serviço | Variável | Padrão / Exemplo | Finalidade |
 | --- | --- | --- | --- |
@@ -151,11 +173,15 @@ curl -s http://127.0.0.1:8000/v1/prontidao
 | `ia` | `LLM_PROVIDER` / `LLM_MODEL` | `ollama` / `qwen2.5:7b` | Provedor e modelo da LLM (`anthropic` disponível como alternativa). |
 | `ia` | `EMBEDDINGS_MODEL` | `granite-embedding:278m` | Modelo de embeddings usado nas buscas vetoriais. |
 | `ia` | `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` (`http://host.docker.internal:11434` em Docker) | Endpoint do servidor Ollama no host. |
-| `ia` | `MIRA_PIPELINE` | `v5_rag_completo` | Pipeline padrão usado quando a requisição não especifica outro. |
+| `ia` | `MIRA_PIPELINE` | `v5_rag_completo` (`v8_multiagentes` na demonstração) | Pipeline padrão usado quando a requisição não especifica outro. |
+| `ia` | `MIRA_INSTANCIAS` / `MIRA_ESPERA_S` | `1` / `90` | Instâncias do pipeline e espera por uma livre; esgotada, a IA responde `503` com `Retry-After` (ADR-039). |
+| `ia` | `MIRA_PRAZO_RECUPERACAO_S` | `15` | Prazo do agente de recuperação de itens recusados no `v8` (ADR-040). |
+| `backend` | `MIRA_IA_TIMEOUT_S` | `170` | Prazo da chamada à IA; estourado, `504 ia_tempo_esgotado`. |
+| `backend`, `ia` | `MIRA_LOG_NIVEL` | `INFO` | Nível dos logs JSON (ADR-045 no `ia`). |
 | `ModeloVisao` | `MIRA_VISAO_MODELO` / `MIRA_VISAO_CONF` | `/modelo` / `0.40` | Caminho dos pesos descompactados e confiança mínima (limitada entre `0.15` e `0.90`). |
 | `app-celular` | `API_BASE_URL` *(compile-time)* | `https://SEU-DOMINIO` | Passado via `--dart-define=API_BASE_URL=...`; obrigatório e HTTPS no build release. |
 
-## 4. Implantação (Homologação e Produção)
+## 5. Implantação (Homologação e Produção)
 
 ### Cenário A — Homologação local com HTTPS via Wi-Fi (Mac)
 
@@ -245,7 +271,35 @@ python3 scripts/release_local.py build --api-url https://SEU-DOMINIO
 
 Os pacotes verificados com `apksigner` e `aapt` são gravados em `build/release-mac/apks/` com manifesto SHA-256.
 
-## 5. Verificação pós-implantação e testes
+## 6. Logs de monitoramento e erros
+
+Backend e IA escrevem **uma linha JSON por evento** no stdout (`docker compose logs`), com `ts`, `nivel`, `servico`, `evento` e `request_id` (ADR-045 no `ia`). O backend aceita o `X-Request-ID` do cliente ou gera um, devolve no cabeçalho da resposta e o repassa à IA e à visão. Para seguir um pedido: `scripts/demo.sh logs | grep <request_id>`.
+
+| Evento | Serviço | O que mostra |
+| --- | --- | --- |
+| `requisicao` | ambos | rota, status e latência |
+| `guardrail.bloqueio` | backend | entrada barrada (código do guardrail) |
+| `ia.identificacao` | ia | pipeline, `agentes_passos` (ex.: `extrator > identificacao > verificador`), por item o `alimento_id` escolhido e os **candidatos recuperados**, recuperações e uso da LLM |
+| `llm.chamada` | ia | tarefa (`extracao`, `escolha`, `orientacao`...), modelo, tokens de entrada e saída, latência, sucesso |
+| `ia.orientacao` / `orientacao.concluida` | ia / backend | `agentes_orientacao`, trechos recuperados e citados, `orientacao_status` |
+| `analise.calculada` | backend | itens com status e gramas, kcal total |
+| `ia.chamada` / `ia.erro`, `visao.chamada` / `visao.erro` | backend | chamadas aos serviços internos e falhas |
+| `contrato.violado`, `base.divergente` | backend | regra 2 violada (id fora dos candidatos) ou base diferente entre backend e IA |
+
+**LGPD:** os logs nunca têm o texto da refeição, nomes de itens, consultas, perfil, frases geradas, usuário, imagem nem mensagens de exceção (só o tipo). O diagnóstico passa por uma lista fechada de campos, e os testes conferem isso.
+
+Erros da API saem como `{"detail": {"codigo": ..., "mensagem": ...}}` (ADR-047 no `ia`):
+
+| Status | `codigo` | Quando |
+| --- | --- | --- |
+| 422 | `entrada_fora_escopo`, `alerta_saude_profissional`, `entrada_invalida` | guardrails e validação da entrada |
+| 422 | `pipeline_indisponivel`, `imagem_invalida`, `alimento_inexistente` | pipeline, imagem ou alimento que não existe |
+| 503 | `ia_ocupada` (com `Retry-After`), `ia_indisponivel`, `visao_indisponivel`, `base_indisponivel` | serviço interno ocupado ou fora do ar |
+| 504 | `ia_tempo_esgotado` | a IA passou de `MIRA_IA_TIMEOUT_S` |
+| 502 | `falha_ia`, `resposta_ia_invalida`, `contrato_ia_invalido`, `ia_alterou_resultado`, `alimento_fora_dos_candidatos`, `base_divergente` | a IA falhou ou violou o contrato |
+| 500 | `erro_interno` | exceção não tratada (registrada com o tipo e o `request_id`) |
+
+## 7. Verificação pós-implantação e testes
 
 ### Smoke test automatizado de produção
 
