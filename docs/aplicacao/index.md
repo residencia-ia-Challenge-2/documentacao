@@ -37,6 +37,7 @@ flowchart LR
 
 | Página | Conteúdo |
 | --- | --- |
+| [Documentação técnica](documentacao-tecnica.md) | Visão consolidada da arquitetura de alto nível, stack tecnológica e instruções de execução e implantação. |
 | [Stack tecnológica](stack.md) | Linguagens, frameworks, bibliotecas, modelos de IA, bancos de dados e infraestrutura por camada. |
 | [Execução e implantação](execucao-implantacao.md) | Pré-requisitos, execução local com serviços separados, variáveis de ambiente, homologação HTTPS e implantação com Docker Compose + Caddy + Tailscale Funnel. |
 | [Demonstração e jornada do usuário](demonstracao.md) | Jornada completa do usuário da autenticação à resposta final: fluxo de texto livre, foto do prato, código de barras, ajuste de gramas, PDF e demo comparativa. |

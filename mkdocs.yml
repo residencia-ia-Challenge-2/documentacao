@@ -104,6 +104,7 @@ nav:
       - Sistema multiagentes (proposta): architecture/multiagentes.md
   - Aplicação:
       - aplicacao/index.md
+      - Documentação técnica: aplicacao/documentacao-tecnica.md
       - Stack tecnológica: aplicacao/stack.md
       - Execução e implantação: aplicacao/execucao-implantacao.md
       - Demonstração e jornada do usuário: aplicacao/demonstracao.md
