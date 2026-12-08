@@ -1,0 +1,2 @@
+{"ts": "2026-12-08T01:15:02.907+00:00", "nivel": "WARNING", "servico": "backend", "evento": "ia.erro", "request_id": "1410962f3c9c4bea", "caminho": "/interno/identificar", "codigo": "ia_indisponivel", "excecao": "ConnectError"}
+{"ts": "2026-12-08T01:15:02.908+00:00", "nivel": "WARNING", "servico": "backend", "evento": "requisicao", "request_id": "1410962f3c9c4bea", "metodo": "POST", "rota": "/v1/analisar-refeicao", "status": 503, "latencia_ms": 17}

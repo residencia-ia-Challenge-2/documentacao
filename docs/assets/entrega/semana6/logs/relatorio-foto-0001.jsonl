@@ -1,0 +1,2 @@
+{"ts": "2026-12-08T01:14:11.772+00:00", "nivel": "INFO", "servico": "backend", "evento": "visao.chamada", "request_id": "relatorio-foto-0001", "status": 200, "sugestoes": ["arroz"], "latencia_ms": 6273}
+{"ts": "2026-12-08T01:14:11.773+00:00", "nivel": "INFO", "servico": "backend", "evento": "requisicao", "request_id": "relatorio-foto-0001", "metodo": "POST", "rota": "/v1/identificar-foto", "status": 200, "latencia_ms": 6282}

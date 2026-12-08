@@ -1,0 +1,27 @@
+ok    saude                  200    0.0s request_id=smoke-saude-cada5641 
+ok    prontidao              200    0.0s request_id=smoke-prontidao-83ec67df 
+      pipeline padrão v8_multiagentes, 597 alimentos
+ok    sem sessao             401    0.0s request_id=smoke-sem-sessao-f99fe8fa codigo=sessao_necessaria
+ok    cadastro               201    0.1s request_id=smoke-cadastro-23369949 
+ok    login                  200    0.0s request_id=smoke-login-6c73b687 
+ok    pipelines              200    0.0s request_id=smoke-pipelines-a60866a8 
+      disponíveis: v2_rag_manual, v4_rag_banco, v5_rag_completo, v5_rag_ampliado, v5_rag_filtrado, v5_rag_regras, v5_rag_regras_fixas, v8_multiagentes*, v9_produtos, rag_sem_llm, rag_llm_extracao, rag_llm_confirma
+ok    foto                   200    0.1s request_id=smoke-foto-6ae97a29 
+      sugestões da visão: 0
+aviso foto invalida          503    0.0s request_id=smoke-foto-invalida-e64dbc7e codigo=visao_indisponivel
+ok    guardrail              422    0.0s request_id=smoke-guardrail-b8d3678b codigo=entrada_fora_escopo
+ok    pedido invalido        422    0.0s request_id=smoke-pedido-invalido-f6512ce9 codigo=entrada_invalida
+ok    analise                200   68.2s request_id=smoke-analise-808bdc94 
+      taco_561     ok               280.0 g   214.0 kcal
+      taco_1       ok                80.0 g    98.8 kcal
+      taco_410     ok               100.0 g   159.2 kcal
+      total 472.0 kcal | pipeline v8_multiagentes | orientação disponível: True
+ok    recalcular             200    0.0s request_id=smoke-recalcular-94caeafa 
+      taco_561 em dobro: 428.0 kcal
+ok    excluir conta          200    0.0s request_id=smoke-excluir-conta-7f5d2ed5 
+
+Correlação nos logs (backend, ia e visão):
+  scripts/demo.sh logs | grep smoke-foto-6ae97a29
+  scripts/demo.sh logs | grep smoke-analise-808bdc94
+
+SMOKE OK

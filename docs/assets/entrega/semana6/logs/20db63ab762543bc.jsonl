@@ -1,0 +1,2 @@
+{"ts": "2026-12-08T01:14:51.183+00:00", "nivel": "INFO", "servico": "backend", "evento": "guardrail.bloqueio", "request_id": "20db63ab762543bc", "codigo": "entrada_fora_escopo"}
+{"ts": "2026-12-08T01:14:51.184+00:00", "nivel": "INFO", "servico": "backend", "evento": "requisicao", "request_id": "20db63ab762543bc", "metodo": "POST", "rota": "/v1/analisar-refeicao", "status": 422, "latencia_ms": 9}

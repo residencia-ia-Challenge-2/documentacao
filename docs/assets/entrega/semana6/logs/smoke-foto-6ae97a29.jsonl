@@ -1,0 +1,2 @@
+{"ts": "2026-12-08T00:42:10.330+00:00", "nivel": "INFO", "servico": "backend", "evento": "visao.chamada", "request_id": "smoke-foto-6ae97a29", "status": 200, "sugestoes": [], "latencia_ms": 137}
+{"ts": "2026-12-08T00:42:10.331+00:00", "nivel": "INFO", "servico": "backend", "evento": "requisicao", "request_id": "smoke-foto-6ae97a29", "metodo": "POST", "rota": "/v1/identificar-foto", "status": 200, "latencia_ms": 145}
