@@ -13,6 +13,34 @@ Este guia reúne os passos para subir a aplicação Mira em **desenvolvimento lo
 | **DVC e Git** | Reprodução da base processada em `ia` / `data` | DVC `3.50+` |
 | **Tailscale** *(produção)* | Exposição HTTPS com DNS estável via Funnel | Apenas para publicação pública sem IP fixo |
 
+## Execução local em um comando (recomendado)
+
+Com os repositórios lado a lado (`backend`, `ia`, `data`, `ModeloVisao`, `app-celular`), Docker, Python 3.11+ e Ollama instalados, rode na raiz de `backend`:
+
+```bash
+scripts/bootstrap_local.sh
+```
+
+O script é idempotente. Ele baixa os modelos do Ollama, instala o `data` com as versões travadas (`requirements.lock`), ingere as fontes, gera a base (`make data`) e a publica no PostgreSQL da porta `5433`, sincroniza a base no `ia` (conferida pelo hash), cria o `.env` do backend com um segredo novo e sobe o `compose.dev.yaml` com quatro contêineres:
+
+```mermaid
+flowchart LR
+    APP["app-celular / Streamlit"] -->|"HTTP :8000"| B["backend"]
+    B --> C[("contas<br/>PostgreSQL 17")]
+    B --> I["ia<br/>v8_multiagentes"]
+    B --> V["visao<br/>YOLO"]
+    I --> R[("RAG :5433<br/>repositório data")]
+    I --> O["Ollama (no computador)"]
+```
+
+A IA e o backend montam os mesmos Parquets (`ia/data/processed`), então o hash da base não diverge. Para conferir o fluxo inteiro, com uma refeição real pela LLM e uma foto, rode `python3 scripts/smoke_local.py`. Com a base já publicada, use `scripts/bootstrap_local.sh --sem-dados`.
+
+!!! warning "Fontes que bloqueiam download automático"
+    O site do Ministério da Saúde (`bvsms.saude.gov.br`) pode recusar o download automático do Guia Alimentar e das publicações (HTTP 403). Nesse caso, baixe os PDFs pelo navegador a partir das URLs de `data/curadoria/especialista/documentos.csv` e coloque-os em `data/data/raw/` com o nome indicado; o `python -m mira_dados.ingerir` confere o SHA-256 de cada um. Outra opção é receber o Bronze de quem já o tem, por `dvc push`/`dvc pull` num remote compartilhado.
+
+!!! note "Ollama no Linux"
+    Os contêineres alcançam o Ollama do computador por `host.docker.internal`. No Linux, inicie-o com `OLLAMA_HOST=0.0.0.0 ollama serve`, ou use o Ollama em contêiner: `docker compose -f compose.dev.yaml --profile ollama up -d` e `OLLAMA_BASE_URL=http://ollama:11434` no `.env`.
+
 ## 2. Execução local (serviços separados)
 
 Os repositórios `app-celular`, `backend`, `ia` e `ModeloVisao` devem ser preparados na ordem abaixo para que a base processada (`data/processed/`), o banco vetorial e os serviços HTTP estejam sincronizados.
@@ -127,15 +155,13 @@ curl -s http://127.0.0.1:8000/v1/prontidao
 
 === "Demo Web (Streamlit)"
 
-    Na raiz de `backend` (com a virtualenv ativada):
+    Na raiz de `backend`, com o ambiente local no ar:
 
     ```bash
-    export MIRA_API_URL=http://127.0.0.1:8000
-    streamlit run app/streamlit_app.py
+    docker compose -f compose.dev.yaml --profile demo up -d   # http://127.0.0.1:8501
     ```
 
-    !!! note "Autenticação na demo Streamlit"
-        Quando a API pública exige autenticação (`require_auth=True`, padrão de produção), use o Streamlit em ambiente de demonstração com `require_auth=False` em instância local controlada ou com as rotas públicas/pipelines configurados para avaliação.
+    Sem Docker: `MIRA_API_URL=http://127.0.0.1:8000 streamlit run app/streamlit_app.py`. A API exige sessão: entre na barra lateral com uma conta criada no app.
 
 ## 3. Variáveis de ambiente principais
 
@@ -144,14 +170,14 @@ curl -s http://127.0.0.1:8000/v1/prontidao
 | `backend` | `MIRA_ENV` | `production` (em deploy) | Exige HTTPS (exceto `/v1/saude`) e verifica conexão ao banco de contas na inicialização. |
 | `backend` | `MIRA_IA_URL` | `http://127.0.0.1:8001` | Endereço privado do serviço interno de IA. |
 | `backend` | `MIRA_VISAO_URL` | `http://127.0.0.1:18084` | Endereço privado do serviço `ModeloVisao`. |
-| `backend` | `MIRA_DADOS_DIR` | `data/processed` | Diretório dos Parquets `alimentos`, `medidas_caseiras` e `sinonimos`. |
+| `backend` | `MIRA_DADOS_DIR` | `../ia/data/processed` | Diretório dos Parquets da base (os mesmos do `ia`; `porcoes_foto` é opcional). |
 | `backend` | `AUTH_DATABASE_URL` | `postgresql+psycopg://...` | String SQLAlchemy do PostgreSQL isolado de contas e sessões. |
 | `backend` | `AUTH_RATE_SECRET_FILE` | `/run/secrets/auth` | Arquivo com segredo persistente usado para hash dos contadores de rate limit. |
 | `ia` | `DATABASE_URL` | `postgresql://...` | Conexão ao PostgreSQL + `pgvector` com base nutricional e trechos do Guia. |
-| `ia` | `LLM_PROVIDER` / `LLM_MODEL` | `ollama` / `qwen2.5:7b` | Provedor e modelo da LLM (`anthropic` disponível como alternativa). |
+| `ia` | `LLM_PROVIDER` / `LLM_MODEL` | `ollama` / `qwen2.5:7b` | Provedor e modelo da LLM (só Ollama, ADR-032 e ADR-044). |
 | `ia` | `EMBEDDINGS_MODEL` | `granite-embedding:278m` | Modelo de embeddings usado nas buscas vetoriais. |
 | `ia` | `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` (`http://host.docker.internal:11434` em Docker) | Endpoint do servidor Ollama no host. |
-| `ia` | `MIRA_PIPELINE` | `v5_rag_completo` | Pipeline padrão usado quando a requisição não especifica outro. |
+| `ia` | `MIRA_PIPELINE` | `v8_multiagentes` | Pipeline padrão usado quando a requisição não especifica outro (ADR-045). |
 | `ModeloVisao` | `MIRA_VISAO_MODELO` / `MIRA_VISAO_CONF` | `/modelo` / `0.40` | Caminho dos pesos descompactados e confiança mínima (limitada entre `0.15` e `0.90`). |
 | `app-celular` | `API_BASE_URL` *(compile-time)* | `https://SEU-DOMINIO` | Passado via `--dart-define=API_BASE_URL=...`; obrigatório e HTTPS no build release. |
 
@@ -191,7 +217,7 @@ flowchart LR
     C --> B["backend (:8000)<br/>MIRA_ENV=production"]
     B --> DB1[("contas<br/>PostgreSQL 17")]
     B --> V["visao (:8002)<br/>YOLOv8s-seg"]
-    B --> I["ia (:8001)<br/>v5_rag_completo"]
+    B --> I["ia (:8001)<br/>v8_multiagentes"]
     I --> DB2[("rag<br/>PostgreSQL 17 + pgvector")]
     I --> O["Ollama (host :11434)"]
 ```

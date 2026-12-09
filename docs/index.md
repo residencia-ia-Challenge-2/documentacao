@@ -4,7 +4,7 @@
 
 O **Mira** (nome técnico do projeto **FoodScan**) automatiza o diário alimentar. Na versão atual (MVP), a pessoa descreve a refeição em texto livre — por exemplo, *"2 conchas de feijão e 1 filé de frango"* — e o Mira devolve itens, gramas, calorias, macronutrientes e uma orientação qualitativa do prato, baseada no Guia Alimentar e em outras publicações do Ministério da Saúde.
 
-A análise por **foto do prato** (visão computacional) é a **fase 2** do projeto.
+A **foto do prato** também é aceita: o modelo de visão sugere as categorias, a base preenche a porção padrão (marcada como estimada) e a pessoa confere antes de analisar. O **código de barras** consulta o Open Food Facts.
 
 ## Ideia central
 
@@ -30,11 +30,13 @@ O repositório de código guarda a evolução do projeto em **etapas comparávei
 | Sprint LLM × RAG e Etapas 8 e 9 (multiagentes, produtos) | Comparação concluída; v8 medido nas parcelas de desenvolvimento e cega; v9 implementado, sem medição. Ver [RAG e multiagentes](ia/rag-multiagentes.md) |
 | LLM utilizada | Qwen 2.5 7B local, via Ollama (ADR-014) |
 | Base de dados (`mira-dados`) | Fases 1 a 3 concluídas: ETL, Data Quality, publicação atômica, Airflow; 597 alimentos e 26.389 produtos |
-| Visão computacional | Fase 2, em outro repositório |
+| Visão computacional | Integrada ao app e ao backend (`ModeloVisao`, YOLO de segmentação): sugestões de categoria + porção padrão da base; sem métricas de avaliação publicadas (ver [model card](architecture/visao-computacional.md)) |
+| Pipeline do produto | `v8_multiagentes` (LangGraph), ADR-045 |
+| Execução local | `scripts/bootstrap_local.sh` e `compose.dev.yaml` no `backend` ([guia](aplicacao/execucao-implantacao.md)) |
 | CI/CD | `ia`: a criar · `mira-dados`: workflow pronto, ainda não executado no GitHub |
 
 !!! warning "Divergências entre documentos"
-    Os documentos de origem descrevem duas visões do produto: a de **produto** (foto do prato e código de barras como entrada principal) e a **técnica atual** (texto livre no MVP, foto na fase 2). As divergências estão listadas em [Fontes e histórico](sobre/fontes.md#divergencias-entre-documentos) e precisam ser resolvidas pela equipe.
+    Os documentos de origem descrevem duas visões do produto: a de **produto** (foto do prato e código de barras como entrada principal) e a **técnica atual** (texto livre no MVP, com a foto integrada depois como sugestão revisada). As divergências estão listadas em [Fontes e histórico](sobre/fontes.md#divergencias-entre-documentos) e precisam ser resolvidas pela equipe.
 
 ## Por onde começar
 

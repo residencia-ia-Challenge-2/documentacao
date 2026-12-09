@@ -8,7 +8,7 @@ Esta página consolida a **Documentação Técnica** da solução **Mira (FoodSc
 
 ### 1.1 Visão Geral e Princípio Fundamental
 
-O **Mira (FoodScan)** automatiza o diário alimentar convertendo descrições em texto livre, fotos de pratos (Fase 2) ou códigos de barras em itens alimentares identificados, gramas, calorias, macronutrientes e orientação qualitativa baseada no **Guia Alimentar para a População Brasileira** e em 18 publicações do Ministério da Saúde.
+O **Mira (FoodScan)** automatiza o diário alimentar convertendo descrições em texto livre, fotos de pratos ou códigos de barras em itens alimentares identificados, gramas, calorias, macronutrientes e orientação qualitativa baseada no **Guia Alimentar para a População Brasileira** e em 18 publicações do Ministério da Saúde.
 
 !!! abstract "A LLM entende e escolhe; os números vêm da base"
     A LLM nunca gera valores nutricionais. Todo cálculo é determinístico em código, a partir de fontes oficiais (TACO 4ª ed., IBGE POF 2008-2009 e Open Food Facts):
@@ -123,7 +123,7 @@ flowchart TB
    - Em seguida, o app dispara `POST /v1/orientar`: o `backend` envia o resultado + `perfil_usuario` para `POST /interno/orientar`, que recupera trechos do Guia Alimentar / MS, gera até 2 frases qualitativas sem números citando `trecho_id` (ou usa regras fixas como contingência no `v8`), aplica `filtrar_orientacao` e retorna ao app após o `backend` verificar via `completar()` que itens e totais não foram alterados.
    - Ajustes manuais de alimento ou gramas acionam `GET /v1/alimentos` e `POST /v1/recalcular` de forma 100% determinística, sem acionar a LLM.
 
-2. **Canal 2 — Foto do prato (Fase 2 com confirmação humana):**
+2. **Canal 2 — Foto do prato (com confirmação humana e porção padrão estimada):**
    - O app redimensiona a foto (até `1600 px`, JPEG qualidade 80, máx. `3 MB`) e envia em Base64 para `POST /v1/identificar-foto`.
    - O `backend` aciona `POST /identificar` no `ModeloVisao`, que retorna rótulos sem duplicação (`CarneV/B/P` unificados em `"carne"`; `Vegetais_Cru/Cozidos` em `"vegetais"`).
    - O usuário revisa, especifica alimentos, preparo e medidas antes de enviar para `POST /v1/analisar-refeicao`.
@@ -177,7 +177,7 @@ Detalhamento completo por camada (ver também [Stack tecnológica](stack.md)):
 | Camada | Tecnologia / Biblioteca | Versão | Uso no Projeto |
 | --- | --- | --- | --- |
 | Runtime e API Interna | Python, FastAPI, Uvicorn, Pydantic | Python `>=3.11` (`3.12-slim`), FastAPI `>=0.115`, Uvicorn `>=0.30`, Pydantic `>=2.7` | Rotas `/interno/*` com pool de instâncias por pipeline (`MIRA_INSTANCIAS`). |
-| LLM Local | **Qwen 2.5 7B** via **Ollama** | `qwen2.5:7b` (`temperature=0`, ADR-014/032) | Extração de itens, confirmação/escolha entre candidatos e orientação qualitativa (suporte alternativo a `anthropic >=2.0`). |
+| LLM Local | **Qwen 2.5 7B** via **Ollama** | `qwen2.5:7b` (`temperature=0`, ADR-014/032) | Extração de itens, confirmação/escolha entre candidatos e orientação qualitativa. |
 | Embeddings | **Granite Embedding 278M** via **Ollama** | `granite-embedding:278m` | Vetores de 768 dimensões com janela máxima de 512 tokens. |
 | RAG e Multiagentes | PostgreSQL 17 + `pgvector`, LangChain, LangGraph, `rank_bm25`, `numpy`, `rapidfuzz` | `pgvector:0.8.7-pg17-bookworm`, `langchain >=1.4`, `langchain-ollama >=1.1`, `rank_bm25 >=0.2.2` | Busca híbrida (full-text `GIN` + vetorial `HNSW` + RRF + `pg_trgm`) e grafos `StateGraph` (`v8_multiagentes`). |
 | Guardrails de Saída | Filtro determinístico (`dominio/guardrails.py`) | Próprio (`< 1 ms`) | Bloqueio pós-LLM de prescrição clínica, tom punitivo e conflitos com restrições alimentares. |
@@ -241,7 +241,7 @@ curl http://127.0.0.1:11434/api/tags
     python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
     cp .env.example .env
     make up                 # Sobe PostgreSQL (:5433) + SeaweedFS S3 (:8333)
-    dvc pull data/raw/*.dvc # ou: python -m mira_dados.ingerir
+    python -m mira_dados.ingerir   # o remote DVC padrão é um SeaweedFS local, vazio numa máquina nova
     dvc repro               # Silver -> Gold -> Data Quality Gate
     make db-publish         # staging -> smoke -> swap atômico (Ollama ligado)
     make db-status          # confirma mira / mira_staging / mira_anterior
@@ -351,7 +351,7 @@ curl -s http://127.0.0.1:8000/v1/prontidao
 | `ia` | `LLM_PROVIDER` / `LLM_MODEL` | `ollama` / `qwen2.5:7b` | Provedor e modelo da LLM (`LLM_TEMPERATURE=0`). |
 | `ia` | `EMBEDDINGS_MODEL` | `granite-embedding:278m` | Modelo de embeddings das buscas vetoriais. |
 | `ia` | `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` (`http://host.docker.internal:11434` em Docker) | Endpoint do Ollama no host. |
-| `ia` | `MIRA_PIPELINE` | `v5_rag_completo` | Pipeline padrão do serviço interno. |
+| `ia` | `MIRA_PIPELINE` | `v8_multiagentes` | Pipeline padrão do serviço interno (ADR-045). |
 | `ia` | `MIRA_INSTANCIAS` / `MIRA_ESPERA_S` / `MIRA_PRAZO_RECUPERACAO_S` | `2` / `90` / `15` | Pool de concorrência por pipeline, timeout antes do `503` e prazo de nova busca no `v8`/`v9`. |
 | `ModeloVisao` | `MIRA_VISAO_MODELO` / `MIRA_VISAO_CONF` | `/modelo` / `0.40` | Caminho dos pesos e confiança mínima (`0.15` a `0.90`). |
 | `app-celular` | `API_BASE_URL` *(compile-time)* | `https://SEU-DOMINIO` | Passado via `--dart-define=API_BASE_URL=...`; HTTPS obrigatório no build release. |

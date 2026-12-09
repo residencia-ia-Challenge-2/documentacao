@@ -15,7 +15,7 @@ O repositório `ia` versiona um `.env.example` sem valores reais.
 | `EMBEDDINGS_MODEL` | não | Modelo de embeddings da busca (ADR-018) | `granite-embedding:278m` |
 | `DATABASE_URL` | sim | Banco publicado pelo `mira-dados` (só leitura) | `postgresql://mira:mira@localhost:5433/mira_dados` |
 | `MIRA_SCHEMA` | não | Schema lido; padrão `mira` | `mira_exp_palavras` |
-| `MIRA_PIPELINE` | não | Pipeline padrão do serviço | `v5_rag_completo` |
+| `MIRA_PIPELINE` | não | Pipeline padrão do serviço (ADR-045) | `v8_multiagentes` |
 | `MIRA_INSTANCIAS` | não | Pedidos simultâneos por pipeline no serviço (ADR-039) | `2` |
 | `MIRA_ESPERA_S` | não | Espera por uma instância livre antes do 503 | `90` |
 | `MIRA_PRAZO_RECUPERACAO_S` | não | Prazo das novas buscas do v8 e do v9 no serviço (ADR-040) | `15` |

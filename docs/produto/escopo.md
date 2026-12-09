@@ -20,15 +20,15 @@ O que o projeto entrega agora, o que fica para depois e o que não faz parte del
 
 | Entrega | Situação | Onde |
 | --- | --- | --- |
-| Análise por **foto do prato** (segmentação, estimativa de porção) | Primeira versão: YOLOv8s-seg com 12 categorias, servido em `POST /identificar` e chamado pelo `backend` (`/v1/identificar-foto`); devolve só sugestões de categoria, sem porção | [`ModeloVisao`](https://github.com/residencia-ia-Challenge-2/ModeloVisao) |
+| Análise por **foto do prato** (segmentação, estimativa de porção) | Integrada: YOLOv8s-seg com 12 categorias, servido em `POST /identificar` e chamado pelo `backend` (`/v1/identificar-foto`); devolve sugestões de categoria e a porção padrão da base, marcada como estimada. Falta estimar a porção pela própria foto e medir o modelo com gabarito | [`ModeloVisao`](https://github.com/residencia-ia-Challenge-2/ModeloVisao) |
 | Filtro por público e condição de saúde na busca de trechos | Dados prontos; código não | `mira-dados` (dados) · `ia` (busca) |
 
 ## Futuro (sem fase definida)
 
 - OCR da tabela nutricional como *fallback* do código de barras (RF06).
 - TBCA para alimentos fora da TACO (depende dos termos de uso).
-- Histórico de refeições por data e tipo (RF05).
-- App móvel com fluxo de 3 toques (RNF02); o MVP usa Streamlit.
+- Sincronizar o histórico de refeições (RF05) com o servidor: hoje ele fica só no aparelho (lista e PDF no app), por decisão da equipe.
+- Medir o fluxo de 3 toques (RNF02) no app-celular; o Streamlit fica para demonstração.
 - Deploy em nuvem (AWS: S3, RDS, ECR e MWAA); hoje tudo roda em instâncias locais.
 - Multiagentes para texto e foto sobre a base do `mira-dados` (ver [proposta](../architecture/multiagentes.md)).
 

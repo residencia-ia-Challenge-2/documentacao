@@ -14,7 +14,7 @@ Roteiro para quem acabou de chegar ao projeto.
 
     - [`ia`](https://github.com/residencia-ia-Challenge-2/ia): aplicação, pipelines e avaliação. Contém também o diário técnico `docs/DESENVOLVIMENTO.md` (etapa atual, ADRs, métricas e questões em aberto).
     - [`data`](https://github.com/residencia-ia-Challenge-2/data) (`mira-dados`): fontes, ETL, curadoria, Data Quality e publicação do banco.
-    - Visão computacional (fase 2): repositório próprio.
+    - Visão computacional: repositório próprio (`ModeloVisao`), integrada pelo `backend`.
 
     Quem é dono de quê está em [Escopo](../produto/escopo.md#repositorios).
 

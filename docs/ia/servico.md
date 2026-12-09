@@ -35,7 +35,7 @@ Para os pedidos andarem em paralelo também na LLM, o Ollama precisa de `OLLAMA_
 
 | Variável | Padrão | O que faz |
 | --- | --- | --- |
-| `MIRA_PIPELINE` | `v5_rag_completo` | pipeline usado quando o pedido não diz qual |
+| `MIRA_PIPELINE` | `v8_multiagentes` | pipeline usado quando o pedido não diz qual (ADR-045) |
 | `MIRA_INSTANCIAS` | 2 | pedidos simultâneos por pipeline |
 | `MIRA_ESPERA_S` | 90 | espera por uma instância livre antes do 503 |
 | `MIRA_PRAZO_RECUPERACAO_S` | vazio (sugestão: 15) | no v8 e no v9, nenhuma nova busca começa depois desse tempo |
@@ -49,11 +49,11 @@ Para os pedidos andarem em paralelo também na LLM, o Ollama precisa de `OLLAMA_
 
 Estes itens estão registrados no diário do `ia` para uma sessão no repositório `backend`:
 
-- trocar o `MIRA_PIPELINE` do Compose pelo pipeline escolhido e ajustar `MIRA_INSTANCIAS`, `MIRA_PRAZO_RECUPERACAO_S` e o `mem_limit`;
-- repassar o 503 da IA com o `Retry-After`; hoje ele vira 502;
+- ~~trocar o `MIRA_PIPELINE` do Compose pelo pipeline escolhido~~ feito: `v8_multiagentes` no `compose.dev.yaml` (ADR-045); falta medir `MIRA_INSTANCIAS` e o `mem_limit` para a implantação;
+- ~~repassar o 503 da IA com o `Retry-After`~~ feito: o backend devolve 503 `ia_ocupada` com `Retry-After`, e o app mostra a mensagem certa;
 - mandar `perfil_usuario` (e `perfil`, se houver) no `/interno/orientar`;
 - aceitar `fonte` e `produto` nos itens antes de usar o v9, porque o modelo `Identificado` do backend usa `extra="forbid"`;
-- restaurar o banco de busca a partir da publicação do `mira-dados` (base `0002`), e não do banco antigo do `ia`;
-- testar contra o retrato do contrato.
+- ~~restaurar o banco de busca a partir da publicação do `mira-dados`~~ feito no ambiente local: `scripts/bootstrap_local.sh` publica pelo `mira-dados` e o `ia` lê a porta 5433;
+- ~~testar contra o retrato do contrato~~ feito: `tests/test_contrato_ia.py` do backend compara os modelos com o `openapi_interno.json` e as cópias do cálculo com o `ia`.
 
 **Fontes:** `src/mira/service/` e `docs/contrato/openapi_interno.json` do `ia`; `docs/DESENVOLVIMENTO.md` (ADR-039, ADR-040, ADR-041 e ADR-044).

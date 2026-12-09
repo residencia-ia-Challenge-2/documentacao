@@ -30,10 +30,10 @@ flowchart LR
 
 ```bash
 # no repositório mira-dados
-python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+python3 -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin/pip install --no-deps -e .
 cp .env.example .env
 make up                 # PostgreSQL (porta 5433) + S3 local (SeaweedFS)
-dvc pull data/raw/*.dvc # baixa o Bronze do remote S3
+.venv/bin/python -m mira_dados.ingerir   # baixa o Bronze e confere os hashes (dvc pull só com remote já populado)
 dvc repro               # Silver → Gold → Data Quality Gate (para se reprovar)
 make db-publish         # staging → smoke → swap no PostgreSQL (Ollama ligado)
 make db-status

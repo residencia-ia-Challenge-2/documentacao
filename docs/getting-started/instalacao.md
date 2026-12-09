@@ -39,7 +39,7 @@ O banco é publicado pelo `mira-dados`. O `ia` só lê.
 ```bash
 # no repositório mira-dados
 make up            # PostgreSQL na porta 5433 + S3 local
-dvc pull data/raw/*.dvc && dvc repro
+python -m mira_dados.ingerir && make data   # ou: scripts/bootstrap_local.sh no backend, que faz tudo
 make db-publish    # staging → smoke → swap (Ollama ligado)
 ```
 

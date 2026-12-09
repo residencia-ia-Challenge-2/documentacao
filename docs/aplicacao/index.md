@@ -9,7 +9,7 @@ O produto em operação combina duas interfaces de cliente e quatro componentes 
 | Componente | Repositório | Papel |
 | --- | --- | --- |
 | **Aplicativo Android (Flutter)** | `app-celular` | Cliente principal Android. |
-| **Interface Web (Streamlit)** | `backend/app/streamlit_app.py` | Demonstração interativa para comparar etapas/pipelines (`v1_baseline` a `v5_rag_completo`) lado a lado. |
+| **Interface Web (Streamlit)** | `backend/app/streamlit_app.py` | Demonstração interativa para comparar etapas/pipelines (`v1_baseline` a `v5_rag_completo` e `v8_multiagentes`) lado a lado; exige login na barra lateral. |
 | **API Pública e Regras (`backend`)** | `backend` | Gateway FastAPI, contas/sessões/LGPD, questionário, guardrails de entrada, Open Food Facts, conversão IBGE e cálculo determinístico TACO. |
 | **Serviço Interno de IA (`ia`)** | `ia` | Serviço FastAPI interno (porta 8001): extração e escolha semântica (Qwen 2.5 7B via Ollama), busca híbrida (`pgvector`), orientação com fontes e guardrails de saída. |
 | **Serviço de Visão (`ModeloVisao`)** | `ModeloVisao` | Serviço privado FastAPI (porta 8002 / 18084) com `YOLOv8s-seg` em CPU para sugerir categorias visuais a partir da foto do prato. |

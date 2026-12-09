@@ -36,7 +36,7 @@ A organização em camadas está em [Visão geral do `ia`](../ia/index.md).
 | `docker-compose.yml`, `Makefile`, `.github/` | PostgreSQL + pgvector, SeaweedFS (S3 local), Airflow; CI | Eng. de dados |
 | `docs/` | Documentação própria (MkDocs): definição, pipelines, arquitetura, operação | Eng. de dados |
 
-*Fora dos dois repositórios:* visão computacional (fase 2): dataset de fotos, modelo e estimativa de porção.
+*Fora dos dois repositórios:* visão computacional, no `ModeloVisao` (modelo e serviço); o dataset de fotos e a estimativa de porção pela foto ainda não existem.
 
 ## Fluxo dos dados
 

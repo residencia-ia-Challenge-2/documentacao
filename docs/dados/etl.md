@@ -86,7 +86,7 @@ sequenceDiagram
 ```bash
 python -m mira_dados.ingerir              # baixa o que faltar e confere os hashes
 python -m mira_dados.ingerir --verificar  # só confere; falha se faltar arquivo
-dvc pull data/raw/*.dvc                   # alternativa: puxa do remote S3
+dvc pull data/raw/*.dvc                   # alternativa, se o remote S3 já tiver o Bronze (o do make up começa vazio)
 ```
 
 Os binários nunca vão para o Git, só os arquivos `.dvc`. O recorte do Open Food Facts é gerado por `python -m mira_dados.ingerir_off` (veja [Fontes de dados](fontes.md#open-food-facts-em-detalhe)).

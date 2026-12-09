@@ -45,7 +45,7 @@ Cada pipeline tem um nome registrado que nunca muda; é ele que o avaliador, os 
 ## Situação
 
 - **Recomendação provisória** (ADR-031): T5 para os números, T2 como resposta imediata e contingência. O v8 reduz o erro visível e orienta mais refeições, mas não cumpre à risca o critério do ADR-037. A escolha final é da equipe; ver [RAG e multiagentes](rag-multiagentes.md).
-- **Em uso no Compose do backend:** `v5_rag_completo`. A troca para o pipeline escolhido depende do backend (ver [Serviço interno](servico.md#o-que-falta-no-backend)).
+- **Padrão do serviço:** `v8_multiagentes` (ADR-045), também no `compose.dev.yaml` do `backend`. Com ele, o erro silencioso medido subiu de 13 % para 15 % e a latência fica perto de 45 s por refeição; trocar com `MIRA_PIPELINE` não exige mudar código.
 - **Decisões e números detalhados:** `docs/DESENVOLVIMENTO.md` do `ia`, que é o registro interno de etapas, ADRs e métricas.
 
 **Fontes:** `CLAUDE.md`, `README.md` e `docs/DESENVOLVIMENTO.md` do repositório `ia` (ADR-031, ADR-037 a ADR-044).

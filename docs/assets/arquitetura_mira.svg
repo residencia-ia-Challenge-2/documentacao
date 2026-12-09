@@ -137,7 +137,7 @@
 
   <!-- Right: Visão + Contas + OFF -->
   <rect x="816" y="366" width="348" height="148" rx="14" fill="#fdf2f8" stroke="#fbcfe8" stroke-width="1.5"/>
-  <text x="834" y="388" class="layer-label" fill="#be185d">4B. Visão Computacional (Fase 2)</text>
+  <text x="834" y="388" class="layer-label" fill="#be185d">4B. Visão Computacional (integrada)</text>
   <rect x="836" y="400" width="308" height="98" rx="10" fill="#ffffff" stroke="#db2777" stroke-width="1.5" filter="url(#shadow)"/>
   <text x="852" y="424" class="card-title" fill="#831843">ModeloVisao (:8002 / :18084)</text>
   <text x="852" y="443" class="card-sub" fill="#334155">FastAPI + PyTorch CPU + YOLOv8s-seg</text>

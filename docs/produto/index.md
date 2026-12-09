@@ -14,4 +14,4 @@ Esta seção reúne a definição de produto do **FoodScan**: o porquê do proje
     O conteúdo segue a **versão 2** das *Definições do Projeto* ([PDF](../assets/pdfs/definicoes-projeto-v2.pdf)). Mudanças em relação à versão 1 aparecem em blocos "Mudou na v2".
 
 !!! warning "Produto × implementação atual"
-    Os requisitos descrevem o produto com **foto do prato** e **código de barras**. O MVP técnico atual recebe **texto livre** e deixa a foto para a fase 2 (ver [Arquitetura](../architecture/index.md)). Alguns requisitos ainda não têm correspondência no MVP — veja [Rastreabilidade](requisitos.md#rastreabilidade-com-o-mvp).
+    Os requisitos descrevem o produto com **foto do prato** e **código de barras**. O MVP técnico atual recebe **texto livre** e aceita a foto como sugestão de categorias que a pessoa revisa (ver [Arquitetura](../architecture/index.md)). Alguns requisitos ainda não têm correspondência no MVP — veja [Rastreabilidade](requisitos.md#rastreabilidade-com-o-mvp).

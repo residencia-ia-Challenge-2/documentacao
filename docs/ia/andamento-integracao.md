@@ -245,7 +245,7 @@ for p in v5_rag_regras v5_rag_regras_fixas; do
 ```bash
 # mira-dados
 cd ~/data && cp .env.example .env && make up      # Postgres :5433 + SeaweedFS (S3 local)
-dvc pull && dvc repro                             # ou só dvc pull, se o lock estiver em dia
+.venv/bin/python -m mira_dados.ingerir && make data   # dvc pull só com um remote da equipe já populado
 make db-publish                                   # com o Ollama rodando
 make db-status                                    # anote o base_sha256
 

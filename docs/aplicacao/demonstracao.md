@@ -86,7 +86,7 @@ Se o texto passar pelos guardrails, o `backend` encaminha o pedido para `POST /i
 
 ### Passo 3 — Extração, busca híbrida e escolha semântica (`ia`)
 
-Dentro do pipeline `v5_rag_completo`:
+Dentro do pipeline padrão `v8_multiagentes` (ADR-045), um grafo LangGraph que faz os passos abaixo e, quando um item é recusado, tenta uma nova busca antes de desistir; a `v5_rag_completo` segue os mesmos passos sem essa recuperação:
 
 1. **Extração (LLM Qwen 2.5 7B):** separa o texto em itens estruturados (`nome`, `quantidade`, `unidade`), validados por Pydantic.
 2. **Busca híbrida (determinístico):** para cada item extraído, consulta o PostgreSQL + `pgvector` combinando busca lexical e embeddings (`granite-embedding:278m`) via *Reciprocal Rank Fusion* (RRF), devolvendo até **5 candidatos** da base TACO.
@@ -111,7 +111,7 @@ O `backend` valida o retorno da IA e executa o cálculo em código determinísti
     ```json
     {
       "resultado": {
-        "pipeline": "v5_rag_completo",
+        "pipeline": "v8_multiagentes",
         "texto": "2 conchas de feijão, 4 colheres de sopa de arroz e 1 filé de frango grelhado",
         "itens": [
           {
@@ -204,8 +204,8 @@ Na tela de resultado (`MealResult`), o usuário visualiza:
 
 ## 6. Demonstração comparativa na interface Web (Streamlit)
 
-A interface `backend/app/streamlit_app.py` permite demonstrar a evolução do projeto ao vivo em apresentações técnicas:
+A interface `backend/app/streamlit_app.py` permite demonstrar a evolução do projeto ao vivo em apresentações técnicas. Suba-a com `docker compose -f compose.dev.yaml --profile demo up -d` (em `http://127.0.0.1:8501`) e entre na barra lateral com uma conta, porque a API exige sessão:
 
-- **Seleção de pipeline na barra lateral:** permite escolher entre as etapas históricas (`v1_baseline` a `v5_rag_completo`) usando os exemplos prontos de refeições brasileiras.
+- **Seleção de pipeline na barra lateral:** permite escolher entre as etapas históricas (`v1_baseline` a `v5_rag_completo`, além dos pipelines do produto como `v8_multiagentes`) usando os exemplos prontos de refeições brasileiras.
 - **Comparativo direto LLM vs. RAG:** ao rodar uma refeição em `v1_baseline`, a interface destaca em alerta amarelo os itens com status `estimado_llm` (sem tabela de referência); ao trocar para `v5_rag_completo`, mostra os valores exatos da TACO + medidas IBGE, o grau de processamento NOVA e a orientação ancorada no Guia Alimentar.
 - **Edição interativa de gramas:** a tabela (`st.data_editor`) permite editar a coluna **Gramas** diretamente e acionar o recálculo determinístico via `/v1/recalcular`.

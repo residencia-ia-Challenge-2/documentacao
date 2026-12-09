@@ -16,7 +16,7 @@ O `ia` não tem ETL nem DVC (ADR-044, fase 4). A base vem da versão publicada p
 
 ```bash
 # no mira-dados (uma vez por máquina): sobe o banco e publica a base
-cd ~/data && make up && dvc pull && make db-publish && make db-status
+cd ~/data && make up && .venv/bin/python -m mira_dados.ingerir && make data && make db-publish && make db-status
 # no ia: copia a mesma versão e confere o hash com o banco
 scripts/sincronizar_base.sh
 ```
